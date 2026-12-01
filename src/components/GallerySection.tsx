@@ -54,19 +54,22 @@ export function GallerySection({ photos }: GallerySectionProps) {
     lightboxIndex !== null ? visiblePhotos[lightboxIndex] ?? null : null;
 
   return (
-    <section id="galeria" className="py-20 sm:py-28 bg-[#F9F8F6]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E2DDD5]">
+    <section
+      id="galeria"
+      className="py-20 sm:py-28 bg-[#F7F5F0] border-b border-[#DCD6CB]"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#DCD6CB]">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[#8C6D46] mb-3">
-              Recorrido visual
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1A1918] tracking-tight">
+            <span className="block text-[11px] uppercase tracking-[0.22em] text-[#8C6D46] mb-3">
+              03 / Recorrido Visual
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#161514] tracking-[-0.01em]">
               Galería Fotográfica
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-6">
             {categories.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -77,10 +80,10 @@ export function GallerySection({ photos }: GallerySectionProps) {
                     setSelectedCategory(cat);
                     setLightboxIndex(null);
                   }}
-                  className={`min-h-[44px] px-4 text-xs uppercase tracking-[0.14em] rounded-sm transition-colors cursor-pointer ${
+                  className={`min-h-[44px] text-[11px] uppercase tracking-[0.18em] border-b transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#1B2A41] text-[#F9F8F6]"
-                      : "bg-[#EFECE6] text-[#5C5852] hover:text-[#1A1918]"
+                      ? "border-[#161514] text-[#161514] font-medium"
+                      : "border-transparent text-[#66615B] hover:text-[#161514]"
                   }`}
                 >
                   {cat}
@@ -90,8 +93,8 @@ export function GallerySection({ photos }: GallerySectionProps) {
           </div>
         </div>
 
-        {/* Masonry Columns */}
-        <div className="mt-12 columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        {/* Masonry Contact Sheet */}
+        <div className="mt-12 columns-1 sm:columns-2 lg:columns-3 gap-7 space-y-8">
           {visiblePhotos.map((photo, idx) => {
             const aspectClass =
               photo.aspect === "portrait"
@@ -107,20 +110,22 @@ export function GallerySection({ photos }: GallerySectionProps) {
                 onClick={() => setLightboxIndex(idx)}
               >
                 <div
-                  className={`relative w-full overflow-hidden rounded-sm bg-[#EFECE6] ${aspectClass}`}
+                  className={`relative w-full overflow-hidden bg-[#ECE8DF] ${aspectClass}`}
                 >
                   <Image
                     src={photo.url}
                     alt={photo.caption}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 </div>
-                <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 text-xs text-[#5C5852]">
-                  <span>{photo.caption}</span>
-                  <span className="uppercase tracking-[0.14em] text-[10px] text-[#8C6D46] shrink-0">
-                    {photo.category}
+                <figcaption className="mt-3 flex items-baseline justify-between gap-3 text-xs text-[#66615B]">
+                  <span>
+                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#8C6D46] mr-2">
+                      Fig. {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    {photo.caption}
                   </span>
                 </figcaption>
               </figure>
@@ -132,25 +137,25 @@ export function GallerySection({ photos }: GallerySectionProps) {
       {/* Lightbox */}
       {activePhoto && (
         <div
-          className="fixed inset-0 z-50 bg-[#1A1918]/95 flex flex-col justify-between p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#161514]/95 flex flex-col justify-between p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.caption}
           onClick={handleClose}
         >
           <div
-            className="flex items-center justify-between text-[#F9F8F6]"
+            className="flex items-center justify-between text-[#F7F5F0]"
             onClick={(e) => e.stopPropagation()}
           >
-            <span className="text-xs uppercase tracking-[0.18em] text-[#EFECE6]/75">
-              {(lightboxIndex ?? 0) + 1} / {visiblePhotos.length} ·{" "}
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#ECE8DF]/75">
+              {(lightboxIndex ?? 0) + 1} / {visiblePhotos.length} —{" "}
               {activePhoto.category}
             </span>
             <button
               type="button"
               onClick={handleClose}
               aria-label="Cerrar visor"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F9F8F6] hover:text-[#EFECE6] cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F7F5F0] hover:text-[#ECE8DF] cursor-pointer"
             >
               <X className="w-6 h-6" strokeWidth={1.5} />
             </button>
@@ -164,7 +169,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Foto anterior"
-              className="absolute left-0 sm:left-2 z-10 min-w-[44px] min-h-[44px] bg-[#1A1918]/70 text-[#F9F8F6] rounded-sm flex items-center justify-center hover:bg-[#1A1918] cursor-pointer"
+              className="absolute left-0 sm:left-2 z-10 min-w-[44px] min-h-[44px] bg-[#161514]/80 text-[#F7F5F0] flex items-center justify-center hover:bg-[#161514] cursor-pointer"
             >
               <ChevronLeft className="w-6 h-6" strokeWidth={1.5} />
             </button>
@@ -183,14 +188,14 @@ export function GallerySection({ photos }: GallerySectionProps) {
               type="button"
               onClick={handleNext}
               aria-label="Foto siguiente"
-              className="absolute right-0 sm:right-2 z-10 min-w-[44px] min-h-[44px] bg-[#1A1918]/70 text-[#F9F8F6] rounded-sm flex items-center justify-center hover:bg-[#1A1918] cursor-pointer"
+              className="absolute right-0 sm:right-2 z-10 min-w-[44px] min-h-[44px] bg-[#161514]/80 text-[#F7F5F0] flex items-center justify-center hover:bg-[#161514] cursor-pointer"
             >
               <ChevronRight className="w-6 h-6" strokeWidth={1.5} />
             </button>
           </div>
 
           <p
-            className="text-center text-sm text-[#EFECE6] font-light"
+            className="text-center text-sm text-[#ECE8DF] font-light"
             onClick={(e) => e.stopPropagation()}
           >
             {activePhoto.caption}

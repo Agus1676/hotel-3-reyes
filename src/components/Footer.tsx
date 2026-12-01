@@ -9,21 +9,21 @@ export function Footer({ settings }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1A1918] text-[#F9F8F6] pt-16 pb-24 md:pb-14 border-t border-[#2E2B28]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#2E2B28]">
+    <footer className="bg-[#161514] text-[#F7F5F0] pt-16 pb-24 md:pb-14 border-t border-[#2A2825]">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#2A2825]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <p className="font-serif text-xl tracking-[0.18em] uppercase">
+            <p className="font-serif text-xl tracking-[0.2em] uppercase">
               {settings.hotelName}
             </p>
-            <p className="mt-3 text-sm text-[#B8B2A8] leading-relaxed max-w-xs">
+            <p className="mt-3 text-sm text-[#A8A298] leading-relaxed max-w-xs">
               {settings.tagline}
             </p>
           </div>
 
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#8C6D46] mb-4">
-              Navegación
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#8C6D46] mb-4">
+              Índice
             </p>
             <ul className="space-y-2.5 text-sm text-[#D6D1C9]">
               <li>
@@ -50,7 +50,7 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#8C6D46] mb-4">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#8C6D46] mb-4">
               Contacto
             </p>
             <ul className="space-y-2.5 text-sm text-[#D6D1C9]">
@@ -78,7 +78,7 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#8C6D46] mb-4">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#8C6D46] mb-4">
               Horarios
             </p>
             <ul className="space-y-2.5 text-sm text-[#D6D1C9]">
@@ -89,9 +89,9 @@ export function Footer({ settings }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8E887E]">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-[#8E887E]">
           <p>
-            © {year} {settings.hotelName}. Todos los derechos reservados.
+            © {year} {settings.hotelName}
           </p>
           <div className="flex items-center gap-6">
             {settings.instagramUrl && (
@@ -99,16 +99,16 @@ export function Footer({ settings }: FooterProps) {
                 href={settings.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F9F8F6] transition-colors"
+                className="hover:text-[#F7F5F0] transition-colors"
               >
                 Instagram
               </a>
             )}
             <Link
               href="/admin"
-              className="hover:text-[#F9F8F6] transition-colors"
+              className="hover:text-[#F7F5F0] transition-colors"
             >
-              Acceso administración
+              Administración
             </Link>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Calendar, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/format";
 import type { BookingQuery, HotelSettings } from "@/types/hotel";
 
@@ -34,103 +34,118 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
   return (
     <section
       id="consulta"
-      className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-end pb-12 sm:pb-16 pt-28"
+      className="bg-[#F7F5F0] pt-8 sm:pt-12 pb-16 sm:pb-24 border-b border-[#DCD6CB]"
     >
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src={settings.heroImage}
-          alt={`${settings.hotelName} - Vista principal`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1918]/85 via-[#1A1918]/45 to-[#1A1918]/35" />
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="max-w-3xl mb-10 sm:mb-12">
-          <p className="text-xs uppercase tracking-[0.24em] text-[#EFECE6]/85 mb-4">
-            {settings.city}, {settings.country}
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.06] font-normal text-[#F9F8F6] tracking-tight">
-            {settings.heroTitle}
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-[#EFECE6]/90 max-w-xl leading-relaxed font-light">
-            {settings.heroSubtitle}
-          </p>
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+        {/* Top Meta Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-6 sm:pb-8 border-b border-[#DCD6CB] text-[11px] uppercase tracking-[0.2em] text-[#66615B]">
+          <span>
+            {settings.address} · {settings.city}
+          </span>
+          <span>
+            Check-in {settings.checkInTime} — Check-out {settings.checkOutTime}
+          </span>
         </div>
 
-        {/* Horizontal Quick Inquiry Bar */}
-        <form
-          onSubmit={handleConsult}
-          className="bg-[#F9F8F6] border border-[#E2DDD5] rounded-sm p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end"
-        >
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="hero-checkin"
-              className="text-[11px] uppercase tracking-[0.16em] text-[#5C5852] flex items-center gap-1.5"
+        {/* Architectural Split Hero */}
+        <div className="pt-8 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <h1 className="font-serif text-[2.75rem] sm:text-6xl xl:text-[4.75rem] leading-[0.98] font-normal text-[#161514] tracking-[-0.02em]">
+                {settings.heroTitle}
+              </h1>
+              <p className="mt-6 sm:mt-8 text-base sm:text-lg text-[#66615B] max-w-md leading-relaxed font-light">
+                {settings.heroSubtitle}
+              </p>
+            </div>
+
+            {/* Minimal Hairline Booking Strip */}
+            <form
+              onSubmit={handleConsult}
+              className="mt-10 sm:mt-14 border-t border-b border-[#161514]/25 divide-y sm:divide-y-0 sm:divide-x divide-[#DCD6CB] grid grid-cols-1 sm:grid-cols-12 bg-[#F7F5F0]"
             >
-              <Calendar className="w-3.5 h-3.5 text-[#8C6D46]" strokeWidth={1.5} />
-              Fecha de ingreso
-            </label>
-            <input
-              id="hero-checkin"
-              type="date"
-              value={checkIn}
-              onChange={(e) => setCheckIn(e.target.value)}
-              className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm text-[#1A1918] focus:outline-none focus:border-[#1B2A41]"
-            />
+              <div className="sm:col-span-3 py-3 sm:pr-4 flex flex-col">
+                <label
+                  htmlFor="hero-checkin"
+                  className="text-[10px] uppercase tracking-[0.18em] text-[#66615B]"
+                >
+                  Ingreso
+                </label>
+                <input
+                  id="hero-checkin"
+                  type="date"
+                  value={checkIn}
+                  onChange={(e) => setCheckIn(e.target.value)}
+                  className="mt-1 min-h-[36px] bg-transparent text-sm text-[#161514] focus:outline-none"
+                />
+              </div>
+
+              <div className="sm:col-span-3 py-3 sm:px-4 flex flex-col">
+                <label
+                  htmlFor="hero-checkout"
+                  className="text-[10px] uppercase tracking-[0.18em] text-[#66615B]"
+                >
+                  Egreso
+                </label>
+                <input
+                  id="hero-checkout"
+                  type="date"
+                  value={checkOut}
+                  min={checkIn || undefined}
+                  onChange={(e) => setCheckOut(e.target.value)}
+                  className="mt-1 min-h-[36px] bg-transparent text-sm text-[#161514] focus:outline-none"
+                />
+              </div>
+
+              <div className="sm:col-span-2 py-3 sm:px-4 flex flex-col">
+                <label
+                  htmlFor="hero-guests"
+                  className="text-[10px] uppercase tracking-[0.18em] text-[#66615B]"
+                >
+                  Huéspedes
+                </label>
+                <select
+                  id="hero-guests"
+                  value={guests}
+                  onChange={(e) => setGuests(Number(e.target.value))}
+                  className="mt-1 min-h-[36px] bg-transparent text-sm text-[#161514] focus:outline-none"
+                >
+                  <option value={1}>1</option>
+                  <option value={2}>2</option>
+                  <option value={3}>3</option>
+                  <option value={4}>4</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="sm:col-span-4 min-h-[54px] sm:min-h-full px-5 bg-[#161514] hover:bg-[#1B2A41] text-[#F7F5F0] text-[11px] uppercase tracking-[0.18em] font-medium flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <span>Disponibilidad</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </form>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="hero-checkout"
-              className="text-[11px] uppercase tracking-[0.16em] text-[#5C5852] flex items-center gap-1.5"
-            >
-              <Calendar className="w-3.5 h-3.5 text-[#8C6D46]" strokeWidth={1.5} />
-              Fecha de egreso
-            </label>
-            <input
-              id="hero-checkout"
-              type="date"
-              value={checkOut}
-              min={checkIn || undefined}
-              onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm text-[#1A1918] focus:outline-none focus:border-[#1B2A41]"
-            />
+          <div className="lg:col-span-6">
+            <figure>
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] w-full overflow-hidden bg-[#ECE8DF]">
+                <Image
+                  src={settings.heroImage}
+                  alt={`${settings.hotelName} - Fachada y recepción`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <figcaption className="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#66615B]">
+                <span>Fig. 00 — {settings.hotelName}</span>
+                <span>Reserva directa sin intermediarios</span>
+              </figcaption>
+            </figure>
           </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="hero-guests"
-              className="text-[11px] uppercase tracking-[0.16em] text-[#5C5852] flex items-center gap-1.5"
-            >
-              <Users className="w-3.5 h-3.5 text-[#8C6D46]" strokeWidth={1.5} />
-              Huéspedes
-            </label>
-            <select
-              id="hero-guests"
-              value={guests}
-              onChange={(e) => setGuests(Number(e.target.value))}
-              className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm text-[#1A1918] focus:outline-none focus:border-[#1B2A41]"
-            >
-              <option value={1}>1 huésped</option>
-              <option value={2}>2 huéspedes</option>
-              <option value={3}>3 huéspedes</option>
-              <option value={4}>4 huéspedes</option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full min-h-[44px] px-5 bg-[#1B2A41] hover:bg-[#142033] text-[#F9F8F6] text-xs uppercase tracking-[0.16em] font-medium rounded-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-          >
-            Consultar disponibilidad
-            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </button>
-        </form>
+        </div>
       </div>
     </section>
   );

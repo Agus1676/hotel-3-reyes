@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BedDouble, Maximize2, Users, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { buildWhatsAppUrl, formatCurrency, formatDateAR } from "@/lib/format";
 import type { BookingQuery, HotelSettings, Room } from "@/types/hotel";
 
@@ -34,31 +34,39 @@ export function RoomsSection({
       : "";
 
   return (
-    <section id="habitaciones" className="py-20 sm:py-28 bg-[#F9F8F6]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E2DDD5]">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#8C6D46] mb-3">
-              Alojamiento
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#1A1918] tracking-tight">
+    <section
+      id="habitaciones"
+      className="py-20 sm:py-28 bg-[#F7F5F0] border-b border-[#DCD6CB]"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 border-b border-[#DCD6CB] items-end">
+          <div className="lg:col-span-7">
+            <span className="block text-[11px] uppercase tracking-[0.22em] text-[#8C6D46] mb-3">
+              01 / Alojamiento
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#161514] tracking-[-0.01em]">
               Habitaciones y Suites
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#5C5852] max-w-md leading-relaxed">
-            Cuatro categorías diseñadas con materiales nobles, luz natural y
-            aislación acústica para garantizar un descanso real.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base text-[#66615B] leading-relaxed">
+              Cada unidad cuenta con climatización individual, fibra óptica y
+              desayuno de estación incluido en la estadía.
+            </p>
+          </div>
         </div>
 
-        {/* Filter Status Banner */}
+        {/* Active Search Filter */}
         {bookingQuery && (
-          <div className="mt-8 bg-[#EFECE6] border border-[#E2DDD5] rounded-sm px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="text-sm text-[#1A1918]">
-              <span className="font-medium">Consulta activa:</span>{" "}
+          <div className="mt-8 bg-[#ECE8DF] border border-[#CFC8BB] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="text-sm text-[#161514]">
+              <span className="uppercase tracking-[0.14em] text-[11px] text-[#8C6D46] mr-3">
+                Consulta
+              </span>
               {bookingQuery.checkIn && bookingQuery.checkOut ? (
                 <span>
-                  {formatDateAR(bookingQuery.checkIn)} al{" "}
+                  {formatDateAR(bookingQuery.checkIn)} —{" "}
                   {formatDateAR(bookingQuery.checkOut)} ·{" "}
                 </span>
               ) : null}
@@ -66,12 +74,9 @@ export function RoomsSection({
                 {bookingQuery.guests}{" "}
                 {bookingQuery.guests === 1 ? "huésped" : "huéspedes"}
               </span>{" "}
-              <span className="text-[#5C5852]">
+              <span className="text-[#66615B]">
                 ({filteredRooms.length}{" "}
-                {filteredRooms.length === 1
-                  ? "opción disponible"
-                  : "opciones disponibles"}
-                )
+                {filteredRooms.length === 1 ? "opción" : "opciones"})
               </span>
             </div>
             <div className="flex items-center gap-3">
@@ -81,32 +86,30 @@ export function RoomsSection({
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 bg-[#1B2A41] text-[#F9F8F6] text-xs uppercase tracking-[0.14em] rounded-sm inline-flex items-center justify-center"
+                className="min-h-[44px] px-5 bg-[#161514] text-[#F7F5F0] text-[11px] uppercase tracking-[0.16em] inline-flex items-center justify-center"
               >
                 Consultar por WhatsApp
               </a>
               <button
                 type="button"
                 onClick={onClearQuery}
-                className="min-h-[44px] px-3 border border-[#E2DDD5] bg-white text-[#5C5852] hover:text-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-4 border border-[#CFC8BB] bg-[#F7F5F0] text-[#66615B] hover:text-[#161514] text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                Ver todas
+                Limpiar
               </button>
             </div>
           </div>
         )}
 
-        {/* Rooms Grid */}
+        {/* Asymmetric Editorial Room List */}
         {filteredRooms.length === 0 ? (
-          <div className="mt-12 p-10 bg-[#EFECE6] border border-[#E2DDD5] rounded-sm text-center">
-            <p className="font-serif text-2xl text-[#1A1918]">
-              No encontramos habitaciones con capacidad para {bookingQuery?.guests}{" "}
-              huéspedes en una sola unidad.
+          <div className="mt-12 p-10 bg-[#ECE8DF] border border-[#CFC8BB] text-center">
+            <p className="font-serif text-2xl text-[#161514]">
+              No hay una sola unidad para {bookingQuery?.guests} huéspedes.
             </p>
-            <p className="mt-2 text-sm text-[#5C5852]">
-              Escribinos por WhatsApp para coordinar habitaciones comunicadas o
-              una propuesta a medida.
+            <p className="mt-2 text-sm text-[#66615B]">
+              Escribinos por WhatsApp para coordinar habitaciones contiguas.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <a
@@ -115,49 +118,63 @@ export function RoomsSection({
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-6 bg-[#1B2A41] text-[#F9F8F6] text-xs uppercase tracking-[0.15em] rounded-sm inline-flex items-center"
+                className="min-h-[44px] px-6 bg-[#161514] text-[#F7F5F0] text-[11px] uppercase tracking-[0.16em] inline-flex items-center"
               >
                 Consultar por WhatsApp
               </a>
               <button
                 type="button"
                 onClick={onClearQuery}
-                className="min-h-[44px] px-6 border border-[#1A1918]/30 text-[#1A1918] text-xs uppercase tracking-[0.15em] rounded-sm cursor-pointer"
+                className="min-h-[44px] px-6 border border-[#161514]/30 text-[#161514] text-[11px] uppercase tracking-[0.16em] cursor-pointer"
               >
-                Mostrar todas las habitaciones
+                Ver todas
               </button>
             </div>
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16">
             {filteredRooms.map((room, index) => {
               const showRate = settings.showRatesPublicly && room.showRate;
+              const isWide = index % 3 === 0;
+              const colSpanClass = isWide ? "md:col-span-7" : "md:col-span-5";
+              const aspectClass = isWide
+                ? "aspect-[16/10]"
+                : "aspect-[4/4.3]";
+
               return (
                 <article
                   key={room.id}
-                  className={`group flex flex-col ${
-                    index % 2 === 1 ? "md:mt-10" : ""
-                  }`}
+                  className={`${colSpanClass} group flex flex-col`}
                 >
                   <Link
                     href={`/habitaciones/${room.slug}${queryString}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#EFECE6]"
+                    className={`relative block w-full overflow-hidden bg-[#ECE8DF] ${aspectClass}`}
                   >
                     <Image
                       src={room.featuredImage}
                       alt={room.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      sizes={
+                        isWide
+                          ? "(max-width: 768px) 100vw, 58vw"
+                          : "(max-width: 768px) 100vw, 42vw"
+                      }
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />
-                    <span className="absolute top-4 left-4 bg-[#F9F8F6]/92 text-[#1A1918] px-3 py-1 text-[11px] uppercase tracking-[0.18em] rounded-sm">
-                      {room.category}
-                    </span>
                   </Link>
 
                   <div className="pt-5 flex-1 flex flex-col">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#1A1918]">
+                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#66615B] pb-3 border-b border-[#DCD6CB]">
+                      <span>
+                        0{index + 1} · {room.category}
+                      </span>
+                      <span>
+                        {room.areaSqm} m² · Máx. {room.capacity} pers.
+                      </span>
+                    </div>
+
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <h3 className="font-serif text-3xl sm:text-[2.1rem] font-normal text-[#161514]">
                         <Link
                           href={`/habitaciones/${room.slug}${queryString}`}
                           className="hover:text-[#8C6D46] transition-colors"
@@ -167,49 +184,30 @@ export function RoomsSection({
                       </h3>
                       {showRate && (
                         <div className="text-right shrink-0">
-                          <span className="text-base sm:text-lg font-medium text-[#1A1918]">
+                          <span className="text-base font-medium text-[#161514]">
                             {formatCurrency(room.ratePerNight, room.currency)}
                           </span>
-                          <span className="block text-[11px] text-[#5C5852]">
+                          <span className="block text-[11px] text-[#66615B]">
                             por noche
                           </span>
                         </div>
                       )}
                     </div>
 
-                    <p className="mt-3 text-sm sm:text-base text-[#5C5852] leading-relaxed">
+                    <p className="mt-3 text-sm text-[#66615B] leading-relaxed max-w-lg">
                       {room.shortDescription}
                     </p>
 
-                    <div className="mt-5 pt-4 border-t border-[#E2DDD5] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#5C5852]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Users className="w-4 h-4 text-[#8C6D46]" strokeWidth={1.5} />
-                        Hasta {room.capacity}{" "}
-                        {room.capacity === 1 ? "huésped" : "huéspedes"}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Maximize2
-                          className="w-4 h-4 text-[#8C6D46]"
-                          strokeWidth={1.5}
-                        />
-                        {room.areaSqm} m²
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <BedDouble
-                          className="w-4 h-4 text-[#8C6D46]"
-                          strokeWidth={1.5}
-                        />
+                    <div className="mt-5 flex items-center justify-between gap-4 pt-2">
+                      <span className="text-xs text-[#66615B]">
                         {room.beds}
                       </span>
-                    </div>
-
-                    <div className="mt-6">
                       <Link
                         href={`/habitaciones/${room.slug}${queryString}`}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-5 border border-[#1B2A41] text-[#1B2A41] hover:bg-[#1B2A41] hover:text-[#F9F8F6] text-xs uppercase tracking-[0.16em] font-medium rounded-sm transition-colors"
+                        className="editorial-link text-[11px] uppercase tracking-[0.18em] font-medium text-[#161514] min-h-[44px] gap-2"
                       >
-                        Ver detalles
-                        <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Ver habitación</span>
+                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </Link>
                     </div>
                   </div>
