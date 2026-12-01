@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HOTEL 3 REYES — Sitio Web & Panel de Administración
 
-## Getting Started
+Aplicación web editorial para **Hotel 3 Reyes**, construida con Next.js (App Router), TypeScript, Tailwind CSS y Lucide React, optimizada para desplegar en **GitHub + Vercel**.
 
-First, run the development server:
+## Características principales
+
+- **Sitio público mobile-first**:
+  - Navegación minimalista con menú móvil y barra inferior fija (`WhatsApp` + `Reservar`).
+  - Hero editorial con barra de consulta rápida (ingreso, egreso, huéspedes) integrada con filtrado de habitaciones y WhatsApp.
+  - Catálogo de habitaciones y suites con páginas individuales (`/habitaciones/[slug]`), galería interactiva y consulta directa por WhatsApp.
+  - Sección de servicios en bloques editoriales alternados.
+  - Galería fotográfica tipo masonry con filtros por categoría y visor Lightbox.
+  - Ubicación con mapa embebido configurable y horarios de Check-in / Check-out.
+  - SEO completo con Metadata API, OpenGraph, `sitemap.ts`, `robots.ts` y JSON-LD (`@type: "Hotel"`).
+- **Panel de administración (`/admin`)**:
+  - Protegido por `/admin/login` mediante `ADMIN_PASSWORD` y cookie firmada HTTP-only.
+  - Gestión completa de **Habitaciones**, **Servicios**, **Galería** y **Configuración general**.
+- **Capa de datos desacoplada (`src/lib/data-service.ts`)**:
+  - Funciona de inmediato sin configuración usando datos iniciales realistas y `localStorage`.
+  - Lista para conectar a **Supabase** (PostgreSQL + Storage) agregando `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí [http://localhost:3000](http://localhost:3000).
+Para acceder al panel administrativo: [http://localhost:3000/admin](http://localhost:3000/admin) (contraseña por defecto en local: `hotel3reyes2026` o la definida en `ADMIN_PASSWORD`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Despliegue en Vercel + Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Subí este repositorio a **GitHub** e importalo en **Vercel**.
+2. En tu proyecto de **Supabase**, ejecutá el script [`supabase/schema.sql`](supabase/schema.sql) en el **SQL Editor**.
+3. Configurá las siguientes variables de entorno en **Vercel** (ver [`.env.example`](.env.example)):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `ADMIN_PASSWORD`
+   - `ADMIN_SESSION_SECRET`
+   - `NEXT_PUBLIC_SITE_URL`
