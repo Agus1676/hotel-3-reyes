@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { HOTEL_IMAGES } from "@/data/hotelData";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -12,7 +13,7 @@ const cormorant = Cormorant_Garamond({
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -22,41 +23,41 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hotel3reyes.vercel.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "HOTEL 3 REYES | Hotelería Boutique",
-    template: "%s | HOTEL 3 REYES",
+    default: "HOTEL 3 REYES | Hotel Boutique en Necochea",
+    template: "%s | HOTEL 3 REYES Necochea",
   },
   description:
-    "Hotel 3 Reyes: habitaciones luminosas, desayuno artesanal y atención personalizada. Reservá directo sin intermediarios.",
+    "Hotel 3 Reyes en Villa Díaz Vélez, Necochea, Buenos Aires. Habitaciones luminosas a pasos del mar y del Parque Miguel Lillo, con desayuno artesanal y reserva directa.",
   keywords: [
     "Hotel 3 Reyes",
-    "hotel boutique",
-    "alojamiento",
-    "suites",
-    "reservas directas",
-    "hospitalidad",
+    "Hotel en Necochea",
+    "Villa Díaz Vélez",
+    "hotel boutique Necochea",
+    "alojamiento Costa Atlántica",
+    "Parque Miguel Lillo",
   ],
   openGraph: {
     type: "website",
     locale: "es_AR",
     url: siteUrl,
     siteName: "HOTEL 3 REYES",
-    title: "HOTEL 3 REYES | Hotelería Boutique",
+    title: "HOTEL 3 REYES | Hotel Boutique en Necochea",
     description:
-      "Arquitectura sobria, habitaciones amplias y desayuno artesanal. Consultá disponibilidad y reservá directo.",
+      "Descanso frente al mar en Villa Díaz Vélez, Necochea. Consultá disponibilidad y reservá directo sin intermediarios.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80",
-        width: 1600,
-        height: 1067,
-        alt: "Fachada y recepción de Hotel 3 Reyes",
+        url: HOTEL_IMAGES.hero,
+        width: 1920,
+        height: 1080,
+        alt: "Hotel 3 Reyes en Necochea, Costa Atlántica",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HOTEL 3 REYES | Hotelería Boutique",
+    title: "HOTEL 3 REYES | Hotel Boutique en Necochea",
     description:
-      "Arquitectura sobria, habitaciones amplias y desayuno artesanal. Reservá directo.",
+      "Habitaciones luminosas a metros del mar y del Parque Miguel Lillo en Necochea.",
   },
   robots: {
     index: true,
@@ -74,7 +75,7 @@ export default function RootLayout({
       lang="es-AR"
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#F9F8F6] text-[#1A1918] overflow-x-hidden flex flex-col">
+      <body className="min-h-screen bg-[#F6F3EC] text-[#162024] overflow-x-hidden flex flex-col">
         {children}
       </body>
     </html>

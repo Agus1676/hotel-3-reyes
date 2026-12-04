@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Footer } from "@/components/Footer";
-import { Navbar } from "@/components/Navbar";
+import { ArrowLeft, BedDouble, Check, Maximize2, MessageCircle, Users } from "lucide-react";
+import { Footer } from "@/components/sections/Footer";
+import { Navbar } from "@/components/sections/Navbar";
 import { useHotelData } from "@/hooks/useHotelData";
 import { buildWhatsAppUrl, formatCurrency, formatDateAR } from "@/lib/format";
 
@@ -29,20 +29,20 @@ export function RoomDetailClient({
 
   if (!room) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F7F5F0]">
+      <div className="min-h-screen flex flex-col bg-[#F6F3EC]">
         <Navbar settings={data.settings} />
-        <main className="flex-1 py-24 px-5 sm:px-10 max-w-4xl mx-auto w-full text-center">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#8C6D46]">
+        <main className="flex-1 pt-28 pb-20 px-5 sm:px-8 max-w-4xl mx-auto w-full text-center">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#C67A52] font-semibold">
             Habitación no encontrada
           </p>
-          <h1 className="mt-3 font-serif text-4xl text-[#161514]">
+          <h1 className="mt-3 font-serif text-4xl text-[#162024]">
             No pudimos encontrar esta categoría
           </h1>
           <Link
             href="/#habitaciones"
-            className="mt-8 inline-flex items-center gap-2 min-h-[44px] px-6 bg-[#161514] text-[#F7F5F0] text-[11px] uppercase tracking-[0.18em]"
+            className="mt-8 inline-flex items-center gap-2 min-h-[44px] px-6 bg-[#0F2128] text-white text-xs uppercase tracking-[0.16em] rounded-full"
           >
-            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
             Volver a habitaciones
           </Link>
         </main>
@@ -73,23 +73,23 @@ export function RoomDetailClient({
     .slice(0, 2);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F5F0]">
+    <div className="min-h-screen flex flex-col bg-[#F6F3EC]">
       <Navbar settings={data.settings} />
 
-      <main className="flex-1 pt-8 sm:pt-12 pb-20 sm:pb-28">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+      <main className="flex-1 pt-24 sm:pt-28 pb-20 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Link
             href="/#habitaciones"
-            className="editorial-link text-[11px] uppercase tracking-[0.18em] text-[#66615B] hover:text-[#161514] min-h-[44px] gap-2"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#5A656A] hover:text-[#162024] min-h-[44px]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>Todas las habitaciones</span>
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
+            Todas las habitaciones
           </Link>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Gallery Column */}
             <div className="lg:col-span-7">
-              <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#ECE8DF]">
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-white border border-[#E5DFD3]">
                 <Image
                   src={currentImage}
                   alt={room.name}
@@ -107,10 +107,10 @@ export function RoomDetailClient({
                       key={`${imgUrl}-${idx}`}
                       type="button"
                       onClick={() => setActiveImageIndex(idx)}
-                      className={`relative aspect-[4/3] overflow-hidden border transition-all cursor-pointer ${
+                      className={`relative aspect-[4/3] overflow-hidden rounded-xl border transition-all cursor-pointer ${
                         idx === activeImageIndex
-                          ? "border-[#161514]"
-                          : "border-[#DCD6CB] opacity-65 hover:opacity-100"
+                          ? "border-[#C67A52] ring-2 ring-[#C67A52]/30"
+                          : "border-[#E5DFD3] opacity-75 hover:opacity-100"
                       }`}
                     >
                       <Image
@@ -126,59 +126,50 @@ export function RoomDetailClient({
               )}
             </div>
 
-            {/* Info Column */}
-            <div className="lg:col-span-5">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#8C6D46]">
+            {/* Info Card Column */}
+            <div className="lg:col-span-5 bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 shadow-[0_12px_36px_-15px_rgba(15,33,40,0.08)]">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#F6F3EC] text-[11px] uppercase tracking-[0.18em] text-[#C67A52] font-semibold">
                 {room.category}
-              </p>
-              <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-normal text-[#161514] leading-[1.05]">
+              </span>
+              <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-normal text-[#162024] leading-[1.05]">
                 {room.name}
               </h1>
 
               {showRate && (
-                <div className="mt-5 pb-5 border-b border-[#DCD6CB] flex items-baseline gap-2">
-                  <span className="text-2xl font-medium text-[#161514]">
+                <div className="mt-5 pb-5 border-b border-[#E5DFD3] flex items-baseline gap-2">
+                  <span className="text-2xl font-semibold text-[#162024]">
                     {formatCurrency(room.ratePerNight, room.currency)}
                   </span>
-                  <span className="text-xs uppercase tracking-[0.14em] text-[#66615B]">
+                  <span className="text-xs uppercase tracking-[0.12em] text-[#5A656A]">
                     / noche · desayuno incluido
                   </span>
                 </div>
               )}
 
-              <dl className="mt-5 divide-y divide-[#DCD6CB] border-b border-[#DCD6CB] text-xs">
-                <div className="py-3 flex justify-between">
-                  <dt className="uppercase tracking-[0.14em] text-[#66615B]">
-                    Capacidad
-                  </dt>
-                  <dd className="text-[#161514]">
-                    Hasta {room.capacity}{" "}
-                    {room.capacity === 1 ? "huésped" : "huéspedes"}
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between">
-                  <dt className="uppercase tracking-[0.14em] text-[#66615B]">
-                    Superficie
-                  </dt>
-                  <dd className="text-[#161514]">{room.areaSqm} m²</dd>
-                </div>
-                <div className="py-3 flex justify-between">
-                  <dt className="uppercase tracking-[0.14em] text-[#66615B]">
-                    Camas
-                  </dt>
-                  <dd className="text-[#161514]">{room.beds}</dd>
-                </div>
-              </dl>
+              <div className="mt-5 flex flex-wrap gap-4 text-xs text-[#5A656A]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="w-4 h-4 text-[#C67A52]" />
+                  Hasta {room.capacity} pers.
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Maximize2 className="w-4 h-4 text-[#C67A52]" />
+                  {room.areaSqm} m²
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <BedDouble className="w-4 h-4 text-[#C67A52]" />
+                  {room.beds}
+                </span>
+              </div>
 
-              <p className="mt-6 text-base text-[#161514]/85 leading-relaxed">
+              <p className="mt-5 text-sm sm:text-base text-[#162024]/85 leading-relaxed">
                 {room.description}
               </p>
 
               {initialCheckIn && initialCheckOut && (
-                <div className="mt-6 p-4 bg-[#ECE8DF] border border-[#CFC8BB] text-sm text-[#161514]">
-                  Fechas seleccionadas:{" "}
-                  <span className="font-medium">
-                    {formatDateAR(initialCheckIn)} —{" "}
+                <div className="mt-5 p-4 bg-[#F6F3EC] border border-[#E5DFD3] rounded-xl text-sm text-[#162024]">
+                  Fechas:{" "}
+                  <span className="font-semibold">
+                    {formatDateAR(initialCheckIn)} al{" "}
                     {formatDateAR(initialCheckOut)}
                   </span>{" "}
                   ({initialGuests}{" "}
@@ -186,33 +177,35 @@ export function RoomDetailClient({
                 </div>
               )}
 
-              <div className="mt-8">
+              <div className="mt-7">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[48px] px-6 bg-[#161514] hover:bg-[#1B2A41] text-[#F7F5F0] text-[11px] uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2.5 transition-colors"
+                  className="w-full min-h-[48px] px-6 bg-[#C67A52] hover:bg-[#B06640] text-white text-xs uppercase tracking-[0.16em] font-semibold rounded-full inline-flex items-center justify-center gap-2 transition-colors"
                 >
-                  <span>Consultar disponibilidad por WhatsApp</span>
-                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                  <MessageCircle className="w-4 h-4" />
+                  Consultar disponibilidad
                 </a>
-                <p className="mt-2.5 text-[11px] uppercase tracking-[0.14em] text-[#66615B] text-center">
-                  Atención directa con recepción
+                <p className="mt-2.5 text-[11px] text-[#5A656A] text-center">
+                  Reserva directa con recepción en Necochea
                 </p>
               </div>
 
-              {/* Amenities */}
-              <div className="mt-10 pt-8 border-t border-[#DCD6CB]">
-                <h2 className="text-[11px] uppercase tracking-[0.18em] text-[#66615B] mb-4">
+              <div className="mt-8 pt-6 border-t border-[#E5DFD3]">
+                <h2 className="text-[11px] uppercase tracking-[0.18em] text-[#5A656A] font-semibold mb-4">
                   Comodidades incluidas
                 </h2>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {room.amenities.map((amenity) => (
                     <li
                       key={amenity}
-                      className="flex items-start gap-2 text-sm text-[#161514]"
+                      className="flex items-start gap-2 text-sm text-[#162024]"
                     >
-                      <span className="text-[#8C6D46]">—</span>
+                      <Check
+                        className="w-4 h-4 text-[#C67A52] shrink-0 mt-0.5"
+                        strokeWidth={2}
+                      />
                       <span>{amenity}</span>
                     </li>
                   ))}
@@ -223,34 +216,34 @@ export function RoomDetailClient({
 
           {/* Other Rooms */}
           {otherRooms.length > 0 && (
-            <div className="mt-20 pt-14 border-t border-[#DCD6CB]">
-              <h2 className="font-serif text-3xl text-[#161514] mb-8">
+            <div className="mt-16 pt-12 border-t border-[#E5DFD3]">
+              <h2 className="font-serif text-3xl text-[#162024] mb-7">
                 Otras categorías
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {otherRooms.map((other) => (
                   <Link
                     key={other.id}
                     href={`/habitaciones/${other.slug}`}
-                    className="group flex flex-col sm:flex-row gap-5 bg-[#ECE8DF] border border-[#CFC8BB] p-4 hover:border-[#161514] transition-colors"
+                    className="group flex flex-col sm:flex-row gap-5 bg-white border border-[#E5DFD3] rounded-2xl p-4 hover:border-[#C67A52] transition-colors"
                   >
-                    <div className="relative w-full sm:w-44 aspect-[4/3] shrink-0 overflow-hidden bg-[#DCD6CB]">
+                    <div className="relative w-full sm:w-44 aspect-[4/3] shrink-0 overflow-hidden rounded-xl bg-[#F6F3EC]">
                       <Image
                         src={other.featuredImage}
                         alt={other.name}
                         fill
                         sizes="200px"
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#8C6D46]">
+                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#C67A52] font-semibold">
                         {other.category}
                       </span>
-                      <h3 className="mt-1 font-serif text-2xl text-[#161514]">
+                      <h3 className="mt-1 font-serif text-2xl text-[#162024]">
                         {other.name}
                       </h3>
-                      <p className="mt-1.5 text-xs text-[#66615B]">
+                      <p className="mt-1.5 text-xs text-[#5A656A]">
                         {other.areaSqm} m² · Hasta {other.capacity} huéspedes
                       </p>
                     </div>

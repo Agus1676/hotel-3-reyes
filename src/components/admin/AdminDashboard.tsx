@@ -422,8 +422,7 @@ export function AdminDashboard() {
                   >
                     <option value="Espacios">Espacios</option>
                     <option value="Habitaciones">Habitaciones</option>
-                    <option value="Gastronomía">Gastronomía</option>
-                    <option value="Arquitectura">Arquitectura</option>
+                    <option value="Desayuno">Desayuno</option>
                   </select>
                 </div>
                 <div>
