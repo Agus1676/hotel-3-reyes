@@ -36,19 +36,20 @@ export const HOTEL_IMAGES = {
       "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1400&q=80",
     suiteJardin:
       "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=80",
-    bano: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80",
     detalle:
       "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=80",
   },
   experience: {
     desayuno:
       "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=80",
+    desayunoCafe:
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80",
     recepcion:
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80",
     costa:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
     espacios:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80",
   },
 };
 
@@ -93,25 +94,25 @@ export const BENTO_EXPERIENCE: BentoFeature[] = [
     description:
       "Panificados caseros, medialunas recién horneadas, frutas frescas, infusiones y café servido en nuestro salón luminoso de 07:30 a 10:30 hs.",
     image: HOTEL_IMAGES.experience.desayuno,
-    spanClass: "md:col-span-7 md:row-span-2 min-h-[340px] md:min-h-[440px]",
+    spanClass: "md:col-span-7 md:row-span-2 min-h-[280px] md:min-h-0",
   },
   {
     id: "bento-ubicacion",
     tag: "Villa Díaz Vélez",
     title: "A pasos del mar y del Parque Miguel Lillo",
     description:
-      "Ubicación estratégica en Necochea: caminás tres cuadras hasta la playa y dos hasta la peatonal comercial.",
+      "Caminás tres cuadras hasta la playa y dos hasta la peatonal comercial.",
     image: HOTEL_IMAGES.experience.costa,
-    spanClass: "md:col-span-5 min-h-[210px]",
+    spanClass: "md:col-span-5 md:row-span-1 min-h-[220px] md:min-h-0",
   },
   {
     id: "bento-atencion",
     tag: "Recepción 24 hs",
     title: "Atención personalizada todo el año",
     description:
-      "Equipo propio en recepción las 24 horas, guardaequipaje sin cargo y trato directo sin intermediarios.",
+      "Equipo propio las 24 horas, guardaequipaje sin cargo y trato directo.",
     image: HOTEL_IMAGES.experience.recepcion,
-    spanClass: "md:col-span-5 min-h-[210px]",
+    spanClass: "md:col-span-5 md:row-span-1 min-h-[220px] md:min-h-0",
   },
   {
     id: "bento-confort",
@@ -120,7 +121,7 @@ export const BENTO_EXPERIENCE: BentoFeature[] = [
     description:
       "Cocheras cubiertas con reserva previa y conexión estable en todas las habitaciones para descansar o trabajar frente al mar.",
     image: HOTEL_IMAGES.experience.espacios,
-    spanClass: "md:col-span-12 min-h-[240px]",
+    spanClass: "md:col-span-12 md:row-span-1 min-h-[220px] md:min-h-0",
   },
 ];
 
@@ -165,8 +166,8 @@ export const SEED_ROOMS: Room[] = [
     featuredImage: HOTEL_IMAGES.rooms.dobleEstandar,
     galleryImages: [
       HOTEL_IMAGES.rooms.dobleEstandar,
-      HOTEL_IMAGES.rooms.bano,
       HOTEL_IMAGES.rooms.detalle,
+      HOTEL_IMAGES.rooms.suiteJardin,
     ],
     amenities: [
       "Desayuno artesanal incluido",
@@ -197,8 +198,8 @@ export const SEED_ROOMS: Room[] = [
     featuredImage: HOTEL_IMAGES.rooms.tripleSuperior,
     galleryImages: [
       HOTEL_IMAGES.rooms.tripleSuperior,
-      HOTEL_IMAGES.rooms.bano,
       HOTEL_IMAGES.rooms.detalle,
+      HOTEL_IMAGES.rooms.suiteJardin,
     ],
     amenities: [
       "Desayuno artesanal incluido",
@@ -230,7 +231,7 @@ export const SEED_ROOMS: Room[] = [
     galleryImages: [
       HOTEL_IMAGES.rooms.suiteFamiliar,
       HOTEL_IMAGES.rooms.suiteJardin,
-      HOTEL_IMAGES.rooms.bano,
+      HOTEL_IMAGES.rooms.detalle,
     ],
     amenities: [
       "Cochera cubierta incluida",
@@ -294,7 +295,7 @@ export const SEED_GALLERY: GalleryPhoto[] = [
   {
     id: "gal-1",
     url: HOTEL_IMAGES.hero,
-    caption: "Hall y galería principal con luz costera",
+    caption: "Galería y patio soleado del hotel",
     category: "Espacios",
     aspect: "landscape",
     sortOrder: 1,
@@ -302,58 +303,42 @@ export const SEED_GALLERY: GalleryPhoto[] = [
   {
     id: "gal-2",
     url: HOTEL_IMAGES.rooms.dobleEstandar,
-    caption: "Habitación Doble Estándar",
+    caption: "Habitación Doble Estándar con luz natural",
     category: "Habitaciones",
-    aspect: "portrait",
+    aspect: "landscape",
     sortOrder: 2,
   },
   {
     id: "gal-3",
     url: HOTEL_IMAGES.experience.desayuno,
-    caption: "Mesa de desayuno artesanal de cada mañana",
+    caption: "Mesa de desayuno artesanal de estación",
     category: "Desayuno",
-    aspect: "square",
+    aspect: "landscape",
     sortOrder: 3,
   },
   {
     id: "gal-4",
     url: HOTEL_IMAGES.rooms.tripleSuperior,
-    caption: "Suite Triple Superior con sector de estar",
+    caption: "Triple Superior con sector de descanso",
     category: "Habitaciones",
     aspect: "landscape",
     sortOrder: 4,
   },
   {
     id: "gal-5",
-    url: HOTEL_IMAGES.rooms.bano,
-    caption: "Baños revestidos en piedra natural",
-    category: "Habitaciones",
-    aspect: "portrait",
+    url: HOTEL_IMAGES.experience.desayunoCafe,
+    caption: "Café de especialidad cada mañana",
+    category: "Desayuno",
+    aspect: "landscape",
     sortOrder: 5,
   },
   {
     id: "gal-6",
     url: HOTEL_IMAGES.experience.espacios,
-    caption: "Patio y áreas de descanso al aire libre",
+    caption: "Espacios comunes rodeados de verde",
     category: "Espacios",
     aspect: "landscape",
     sortOrder: 6,
-  },
-  {
-    id: "gal-7",
-    url: HOTEL_IMAGES.rooms.suiteFamiliar,
-    caption: "Suite Familiar para hasta cuatro huéspedes",
-    category: "Habitaciones",
-    aspect: "landscape",
-    sortOrder: 7,
-  },
-  {
-    id: "gal-8",
-    url: HOTEL_IMAGES.experience.costa,
-    caption: "Playas de Necochea a pocos minutos a pie",
-    category: "Espacios",
-    aspect: "square",
-    sortOrder: 8,
   },
 ];
 

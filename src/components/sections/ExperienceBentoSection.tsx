@@ -29,8 +29,8 @@ export function ExperienceBentoSection() {
           </p>
         </motion.div>
 
-        {/* Asymmetric Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        {/* Flush Asymmetric Bento Grid (exact row heights on desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[235px] gap-4 sm:gap-5">
           {BENTO_EXPERIENCE.map((item, idx) => (
             <motion.article
               key={item.id}
@@ -38,7 +38,7 @@ export function ExperienceBentoSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: idx * 0.08 }}
-              className={`${item.spanClass} group relative overflow-hidden rounded-2xl bg-white border border-[#E5DFD3] hover:border-[#C67A52]/60 transition-all duration-300 hover:-translate-y-0.5 shadow-[0_8px_30px_rgba(15,33,40,0.04)]`}
+              className={`${item.spanClass} group relative overflow-hidden rounded-2xl bg-white border border-[#E5DFD3] hover:border-[#C67A52]/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,33,40,0.04)]`}
             >
               <Image
                 src={item.image}
@@ -49,14 +49,14 @@ export function ExperienceBentoSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/90 via-[#0F2128]/40 to-transparent" />
 
-              <div className="relative z-10 h-full p-6 sm:p-8 flex flex-col justify-end text-white">
-                <span className="inline-block self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] uppercase tracking-[0.18em] text-white/95 mb-3">
+              <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end text-white">
+                <span className="inline-block self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] uppercase tracking-[0.18em] text-white/95 mb-2.5">
                   {item.tag}
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl font-normal leading-tight">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-white/85 max-w-lg leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-white/85 max-w-lg leading-relaxed">
                   {item.description}
                 </p>
               </div>

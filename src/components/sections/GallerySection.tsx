@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { GalleryPhoto } from "@/types/hotel";
 
 interface GallerySectionProps {
@@ -110,48 +110,43 @@ export function GallerySection({ photos }: GallerySectionProps) {
           </div>
         </div>
 
-        {/* Asymmetric Masonry Grid */}
+        {/* Flush, Uniform Architectural Grid */}
         <motion.div
           layout
-          className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
-          {visiblePhotos.map((photo, idx) => {
-            const aspectClass =
-              photo.aspect === "portrait"
-                ? "aspect-[3/4]"
-                : photo.aspect === "square"
-                ? "aspect-square"
-                : "aspect-[4/3]";
-
-            return (
-              <motion.figure
-                layout
-                key={photo.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="break-inside-avoid group cursor-pointer"
-                onClick={() => setLightboxIndex(idx)}
-              >
-                <div
-                  className={`relative w-full overflow-hidden rounded-2xl bg-white border border-[#E5DFD3] ${aspectClass}`}
-                >
-                  <Image
-                    src={photo.url}
-                    alt={photo.caption}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                    <p className="text-xs sm:text-sm text-white font-medium">
-                      {photo.caption}
-                    </p>
-                  </div>
+          {visiblePhotos.map((photo, idx) => (
+            <motion.figure
+              layout
+              key={photo.id}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              onClick={() => setLightboxIndex(idx)}
+              className="group cursor-pointer bg-white border border-[#E5DFD3] rounded-2xl overflow-hidden hover:border-[#C67A52]/60 transition-colors shadow-[0_6px_24px_rgba(15,33,40,0.04)]"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECE8DF]">
+                <Image
+                  src={photo.url}
+                  alt={photo.caption}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0F2128]/65 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <Expand className="w-4 h-4" strokeWidth={1.75} />
                 </div>
-              </motion.figure>
-            );
-          })}
+              </div>
+              <figcaption className="px-4 py-3.5 flex items-center justify-between gap-3">
+                <span className="text-xs sm:text-sm text-[#162024] font-medium truncate">
+                  {photo.caption}
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.14em] text-[#C67A52] font-semibold shrink-0">
+                  {photo.category}
+                </span>
+              </figcaption>
+            </motion.figure>
+          ))}
         </motion.div>
       </div>
 
