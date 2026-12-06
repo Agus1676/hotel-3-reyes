@@ -164,7 +164,7 @@ export function AdminDashboard() {
             </span>
             <span className="text-xs uppercase tracking-[0.14em] px-2.5 py-1 rounded-sm border border-[#D8D1C6] bg-[#F9F8F6] text-[#5C5852] inline-flex items-center gap-1.5">
               <Database className="w-3.5 h-3.5 text-[#8C6D46]" strokeWidth={1.5} />
-              {mode === "supabase" ? "Supabase" : "Modo Local"}
+              {mode === "neon" ? "Neon Postgres" : "Modo Local"}
             </span>
           </div>
 
