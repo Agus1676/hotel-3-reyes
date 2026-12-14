@@ -21,6 +21,16 @@ export interface BentoFeature {
   spanClass: string;
 }
 
+export interface AmenitySlide {
+  id: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  image: string;
+}
+
 /**
  * Imágenes centralizadas de Hotel 3 Reyes (Necochea).
  * Reemplazar estas URLs por las fotografías reales del hotel cuando estén listas.
@@ -48,6 +58,10 @@ export const HOTEL_IMAGES = {
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80",
     costa:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+    balneario:
+      "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=80",
+    piscina:
+      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1400&q=80",
     espacios:
       "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80",
   },
@@ -56,13 +70,13 @@ export const HOTEL_IMAGES = {
 export const NECOCHEA_DISTANCES: NecocheaDistance[] = [
   {
     place: "Peatonal Calle 83 (Centro Villa Díaz Vélez)",
-    distance: "250 m",
-    mode: "3 min a pie",
+    distance: "A pasos",
+    mode: "1 min a pie",
   },
   {
-    place: "Playa y Balnearios de Av. 2",
-    distance: "350 m",
-    mode: "4 min a pie",
+    place: "Playa y Balneario Privado (Av. 2)",
+    distance: "250 m",
+    mode: "3 min a pie",
   },
   {
     place: "Parque Miguel Lillo",
@@ -99,9 +113,9 @@ export const BENTO_EXPERIENCE: BentoFeature[] = [
   {
     id: "bento-ubicacion",
     tag: "Villa Díaz Vélez",
-    title: "A pasos del mar y del Parque Miguel Lillo",
+    title: "A pasos de la peatonal y a 250 mts del mar",
     description:
-      "Caminás tres cuadras hasta la playa y dos hasta la peatonal comercial.",
+      "Salís directo a la peatonal Calle 83 y estás a solo 250 metros de la playa y del balneario.",
     image: HOTEL_IMAGES.experience.costa,
     spanClass: "md:col-span-5 md:row-span-1 min-h-[220px] md:min-h-0",
   },
@@ -125,13 +139,72 @@ export const BENTO_EXPERIENCE: BentoFeature[] = [
   },
 ];
 
+export const AMENITIES_CAROUSEL: AmenitySlide[] = [
+  {
+    id: "slide-balneario",
+    tag: "A 250 mts del hotel",
+    title: "Balneario Privado",
+    subtitle: "Servicio de playa en temporada",
+    description:
+      "Disfrutá la playa de Necochea con acceso preferencial a nuestro balneario privado a solo 250 metros. Carpas y sombrillas equipadas para que bajes directo a descansar.",
+    highlights: [
+      "Carpas y sombrillas en Av. 2",
+      "Reposeras y sillas de playa",
+      "Vestuarios, duchas y parador",
+    ],
+    image: HOTEL_IMAGES.experience.balneario,
+  },
+  {
+    id: "slide-piscina",
+    tag: "Espacio al aire libre",
+    title: "Piscina & Solárium",
+    subtitle: "Para relajarse después de la playa",
+    description:
+      "Sector de piscina rodeado de deck y reposeras para disfrutar de la tarde al sol, leer tranquilo o refrescarte en un entorno cuidado y silencioso.",
+    highlights: [
+      "Solárium con reposeras y sombrillas",
+      "Servicio de toallas para huéspedes",
+      "Acceso directo desde el patio central",
+    ],
+    image: HOTEL_IMAGES.experience.piscina,
+  },
+  {
+    id: "slide-desayuno",
+    tag: "Incluido en tu estadía",
+    title: "Desayuno de Estación",
+    subtitle: "Todos los días de 07:30 a 10:30 hs",
+    description:
+      "Comenzá el día con panificados artesanales, medialunas recién horneadas, frutas frescas, jugos naturales y café de especialidad.",
+    highlights: [
+      "Salón desayunador luminoso",
+      "Opciones sin TACC bajo aviso",
+      "Pastelería casera del día",
+    ],
+    image: HOTEL_IMAGES.experience.desayuno,
+  },
+  {
+    id: "slide-cocheras",
+    tag: "Comodidad todo el año",
+    title: "Cocheras & Recepción 24 hs",
+    subtitle: "Tranquilidad desde que llegás",
+    description:
+      "Estacionamiento cubierto con reserva previa y atención permanente en recepción para coordinar traslados, guardaequipaje y paseos por Necochea.",
+    highlights: [
+      "Cocheras cubiertas en el hotel",
+      "Wi-Fi de fibra óptica simétrica",
+      "Atención directa las 24 horas",
+    ],
+    image: HOTEL_IMAGES.experience.espacios,
+  },
+];
+
 export const SEED_SETTINGS: HotelSettings = {
   hotelName: "HOTEL 3 REYES",
   tagline: "Hotelería boutique costera en Villa Díaz Vélez, Necochea.",
   heroImage: HOTEL_IMAGES.hero,
   heroTitle: "Descanso frente al mar, con calma y calidez.",
   heroSubtitle:
-    "Habitaciones luminosas a metros de la playa y del Parque Miguel Lillo. Desayuno artesanal y atención directa en Necochea.",
+    "Habitaciones luminosas a pasos de la peatonal y a 250 mts del mar. Desayuno artesanal y atención directa en Necochea.",
   address: "Calle 85 Nº 245, Villa Díaz Vélez",
   city: "Necochea, Buenos Aires",
   country: "Argentina",

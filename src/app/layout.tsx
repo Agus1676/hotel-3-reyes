@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | HOTEL 3 REYES Necochea",
   },
   description:
-    "Hotel 3 Reyes en Villa Díaz Vélez, Necochea, Buenos Aires. Habitaciones luminosas a pasos del mar y del Parque Miguel Lillo, con desayuno artesanal y reserva directa.",
+    "Hotel 3 Reyes en Villa Díaz Vélez, Necochea, Buenos Aires. A pasos de la peatonal y a 250 mts del mar, con balneario privado, piscina, desayuno artesanal y reserva directa.",
   keywords: [
     "Hotel 3 Reyes",
     "Hotel en Necochea",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AmenitiesCarouselSection } from "@/components/sections/AmenitiesCarouselSection";
 import { ExperienceBentoSection } from "@/components/sections/ExperienceBentoSection";
 import { Footer } from "@/components/sections/Footer";
 import { GallerySection } from "@/components/sections/GallerySection";
@@ -24,6 +25,7 @@ export function HomeClient() {
           onSearch={(query) => setBookingQuery(query)}
         />
         <ExperienceBentoSection />
+        <AmenitiesCarouselSection />
         <RoomsSection
           rooms={data.rooms}
           settings={data.settings}
