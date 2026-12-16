@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "HOTEL 3 REYES",
     title: "HOTEL 3 REYES | Hotel Boutique en Necochea",
     description:
-      "Descanso frente al mar en Villa Díaz Vélez, Necochea. Consultá disponibilidad y reservá directo sin intermediarios.",
+      "Descanso cerca del mar en Villa Díaz Vélez, Necochea. Consultá disponibilidad y reservá directo sin intermediarios.",
     images: [
       {
         url: HOTEL_IMAGES.hero,

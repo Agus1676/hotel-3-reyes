@@ -133,7 +133,7 @@ export const BENTO_EXPERIENCE: BentoFeature[] = [
     tag: "Conectividad & Cocheras",
     title: "Estacionamiento privado y Wi-Fi de fibra óptica",
     description:
-      "Cocheras cubiertas con reserva previa y conexión estable en todas las habitaciones para descansar o trabajar frente al mar.",
+      "Cocheras cubiertas con reserva previa y conexión estable en todas las habitaciones para descansar o trabajar cerca del mar.",
     image: HOTEL_IMAGES.experience.espacios,
     spanClass: "md:col-span-12 md:row-span-1 min-h-[220px] md:min-h-0",
   },
@@ -202,7 +202,7 @@ export const SEED_SETTINGS: HotelSettings = {
   hotelName: "HOTEL 3 REYES",
   tagline: "Hotelería boutique costera en Villa Díaz Vélez, Necochea.",
   heroImage: HOTEL_IMAGES.hero,
-  heroTitle: "Descanso frente al mar, con calma y calidez.",
+  heroTitle: "Descanso cerca del mar, con calma y calidez.",
   heroSubtitle:
     "Habitaciones luminosas a pasos de la peatonal y a 250 mts del mar. Desayuno artesanal y atención directa en Necochea.",
   address: "Calle 85 Nº 245, Villa Díaz Vélez",

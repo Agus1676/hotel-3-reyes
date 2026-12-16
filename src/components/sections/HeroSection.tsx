@@ -31,10 +31,11 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
     setSummaryOpen(true);
   };
 
-  const headlineLines = [
-    "Descanso frente al mar,",
-    "con calma y calidez.",
-  ];
+  const headlineLines = settings.heroTitle
+    ? settings.heroTitle.split(/,\s*/).map((part, idx, arr) =>
+        idx < arr.length - 1 ? `${part},` : part
+      )
+    : ["Descanso cerca del mar,", "con calma y calidez."];
 
   return (
     <section className="relative bg-[#F6F3EC] pb-16 sm:pb-20">
