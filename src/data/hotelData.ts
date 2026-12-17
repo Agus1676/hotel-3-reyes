@@ -38,8 +38,9 @@ export interface AmenitySlide {
 export const HOTEL_IMAGES = {
   hero: "/images/hall/hall-recepcion.jpg",
   rooms: {
-    dobleEstandar:
-      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=80",
+    dobleIndividual1: "/images/rooms/doble-individual-1.jpg",
+    dobleIndividual2: "/images/rooms/doble-individual-2.jpg",
+    dobleIndividualBano: "/images/rooms/doble-individual-bano.jpg",
     tripleSuperior:
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=80",
     suiteFamiliar:
@@ -243,32 +244,32 @@ export const SEED_SETTINGS: HotelSettings = {
 export const SEED_ROOMS: Room[] = [
   {
     id: "room-doble-estandar",
-    slug: "doble-estandar",
-    name: "Doble Estándar",
+    slug: "doble-individual",
+    name: "Doble Individual",
     category: "Para 2 personas",
     shortDescription:
-      "Luminosa y serena, equipada con sommier Queen o dos camas Twin, ropa blanca de algodón y ventanales con blackout.",
+      "Luminosa y confortable, equipada con dos camas individuales, ventilador de techo, TV y baño privado.",
     description:
-      "Pensada para parejas o viajeros que buscan descanso real después de un día de playa o caminata por el parque. Incluye sommier de primera línea, escritorio auxiliar, climatización frío/calor y baño privado con amenities.",
+      "Pensada para amigos, familiares o viajeros que prefieren camas separadas. Cuenta con dos camas individuales, ropa blanca impecable, mesa de luz, ventilador de techo, calefacción, TV pantalla plana y baño privado completo.",
     capacity: 2,
-    areaSqm: 24,
-    beds: "1 Sommier Queen o 2 Twin",
+    areaSqm: 22,
+    beds: "2 Camas Individuales",
     ratePerNight: 88000,
     currency: "ARS",
     showRate: true,
-    featuredImage: HOTEL_IMAGES.rooms.dobleEstandar,
+    featuredImage: HOTEL_IMAGES.rooms.dobleIndividual1,
     galleryImages: [
-      HOTEL_IMAGES.rooms.dobleEstandar,
-      HOTEL_IMAGES.rooms.detalle,
-      HOTEL_IMAGES.rooms.suiteJardin,
+      HOTEL_IMAGES.rooms.dobleIndividual1,
+      HOTEL_IMAGES.rooms.dobleIndividual2,
+      HOTEL_IMAGES.rooms.dobleIndividualBano,
     ],
     amenities: [
       "Desayuno artesanal incluido",
       "Wi-Fi de fibra óptica",
-      "Aire acondicionado frío/calor",
-      "Smart TV 43\"",
-      "Caja de seguridad",
-      "Secador de cabello",
+      "Ventilador de techo y calefacción",
+      "TV pantalla plana",
+      "Baño privado completo",
+      "Ropa blanca y toallas",
     ],
     available: true,
     sortOrder: 1,
@@ -395,8 +396,8 @@ export const SEED_GALLERY: GalleryPhoto[] = [
   },
   {
     id: "gal-2",
-    url: HOTEL_IMAGES.rooms.dobleEstandar,
-    caption: "Habitación Doble Estándar con luz natural",
+    url: HOTEL_IMAGES.rooms.dobleIndividual1,
+    caption: "Habitación Doble Individual con luz natural",
     category: "Habitaciones",
     aspect: "landscape",
     sortOrder: 2,
