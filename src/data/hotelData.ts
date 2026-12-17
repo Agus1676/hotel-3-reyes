@@ -234,7 +234,7 @@ export const SEED_SETTINGS: HotelSettings = {
   checkInTime: "14:00 hs",
   checkOutTime: "10:00 hs",
   mapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=-58.7580%2C-38.5840%2C-58.7280%2C-38.5660&layer=mapnik",
+    "https://maps.google.com/maps?q=Calle+4+Bis+4123,+Necochea,+Buenos+Aires,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed",
   instagramUrl: "https://instagram.com",
   currency: "ARS",
   showRatesPublicly: true,
