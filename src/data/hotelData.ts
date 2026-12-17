@@ -48,6 +48,9 @@ export const HOTEL_IMAGES = {
     triple1: "/images/rooms/triple-1.jpg",
     triple2: "/images/rooms/triple-2.jpg",
     tripleBano: "/images/rooms/triple-bano.jpg",
+    tripleOpt2_1: "/images/rooms/triple-opt2-1.webp",
+    tripleOpt2_2: "/images/rooms/triple-opt2-2.webp",
+    tripleOpt2Bano: "/images/rooms/triple-opt2-bano.webp",
     quintuple1: "/images/rooms/quintuple-1.jpg",
     quintuple2: "/images/rooms/quintuple-2.jpg",
     quintuple3: "/images/rooms/quintuple-3.jpg",
@@ -339,6 +342,33 @@ export const SEED_ROOMS: Room[] = [
       HOTEL_IMAGES.rooms.triple1,
       HOTEL_IMAGES.rooms.triple2,
       HOTEL_IMAGES.rooms.tripleBano,
+      HOTEL_IMAGES.rooms.tripleOpt2_1,
+      HOTEL_IMAGES.rooms.tripleOpt2_2,
+      HOTEL_IMAGES.rooms.tripleOpt2Bano,
+    ],
+    variants: [
+      {
+        id: "triple-opcion-1",
+        label: "Opción 1",
+        description:
+          "Distribución clásica con 1 cama matrimonial, 1 cama individual, calefacción por radiador, TV y baño privado.",
+        images: [
+          HOTEL_IMAGES.rooms.triple1,
+          HOTEL_IMAGES.rooms.triple2,
+          HOTEL_IMAGES.rooms.tripleBano,
+        ],
+      },
+      {
+        id: "triple-opcion-2",
+        label: "Opción 2",
+        description:
+          "Segunda alternativa con 1 cama matrimonial, 1 cama individual, placar amplio de madera, escritorio con cajonera, radiador y baño con mesada de mármol.",
+        images: [
+          HOTEL_IMAGES.rooms.tripleOpt2_1,
+          HOTEL_IMAGES.rooms.tripleOpt2_2,
+          HOTEL_IMAGES.rooms.tripleOpt2Bano,
+        ],
+      },
     ],
     amenities: [
       "Desayuno artesanal incluido",

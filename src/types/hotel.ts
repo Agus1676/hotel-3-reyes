@@ -1,3 +1,10 @@
+export interface RoomVariant {
+  id: string;
+  label: string;
+  description: string;
+  images: string[];
+}
+
 export interface Room {
   id: string;
   slug: string;
@@ -13,6 +20,7 @@ export interface Room {
   showRate: boolean;
   featuredImage: string;
   galleryImages: string[];
+  variants?: RoomVariant[];
   amenities: string[];
   available: boolean;
   sortOrder: number;

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, BedDouble, Check, Maximize2, MessageCircle, Users } from "lucide-react";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
+import { SEED_ROOMS } from "@/data/hotelData";
 import { useHotelData } from "@/hooks/useHotelData";
 import { buildWhatsAppUrl, formatCurrency, formatDateAR } from "@/lib/format";
 
@@ -23,6 +24,7 @@ export function RoomDetailClient({
   initialGuests = 2,
 }: RoomDetailClientProps) {
   const { data } = useHotelData();
+  const [activeVariantIndex, setActiveVariantIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const room = data.rooms.find((r) => r.slug === slug);
@@ -51,13 +53,23 @@ export function RoomDetailClient({
     );
   }
 
-  const images =
-    room.galleryImages.length > 0 ? room.galleryImages : [room.featuredImage];
-  const currentImage = images[activeImageIndex] ?? room.featuredImage;
+  const seedMatch = SEED_ROOMS.find((r) => r.slug === room.slug);
+  const variants = room.variants ?? seedMatch?.variants;
+  const activeVariant =
+    variants && variants.length > 0
+      ? variants[activeVariantIndex] ?? variants[0]
+      : null;
+
+  const images = activeVariant
+    ? activeVariant.images
+    : room.galleryImages.length > 0
+    ? room.galleryImages
+    : [room.featuredImage];
+  const currentImage = images[activeImageIndex] ?? images[0] ?? room.featuredImage;
   const showRate = data.settings.showRatesPublicly && room.showRate;
 
   const whatsappUrl = buildWhatsAppUrl(data.settings.whatsappNumber, {
-    roomName: room.name,
+    roomName: activeVariant ? `${room.name} (${activeVariant.label})` : room.name,
     booking:
       initialCheckIn && initialCheckOut
         ? {
@@ -89,6 +101,34 @@ export function RoomDetailClient({
           <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Gallery Column */}
             <div className="lg:col-span-7">
+              {variants && variants.length > 1 && (
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#5E5C58] mr-2 font-medium">
+                    Elegí una opción:
+                  </span>
+                  {variants.map((variant, idx) => {
+                    const active = idx === activeVariantIndex;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveVariantIndex(idx);
+                          setActiveImageIndex(0);
+                        }}
+                        className={`min-h-[40px] px-4 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[#222426] text-white"
+                            : "bg-white border border-[#E3DFD7] text-[#5E5C58] hover:text-[#1D1F21] hover:border-[#222426]"
+                        }`}
+                      >
+                        {variant.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-white border border-[#E3DFD7]">
                 <Image
                   src={currentImage}
@@ -162,7 +202,7 @@ export function RoomDetailClient({
               </div>
 
               <p className="mt-5 text-sm sm:text-base text-[#1D1F21]/85 leading-relaxed">
-                {room.description}
+                {activeVariant ? activeVariant.description : room.description}
               </p>
 
               {initialCheckIn && initialCheckOut && (
