@@ -38,81 +38,85 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
     : ["Descanso cerca del mar,", "con calma y calidez."];
 
   return (
-    <section className="relative bg-[#F6F4F0] pb-16 sm:pb-20">
-      <div className="relative min-h-[92svh] w-full flex flex-col justify-end overflow-hidden bg-[#222426]">
-        {/* Animated Background Image (clip-path + subtle scale) */}
-        <motion.div
-          initial={{ clipPath: "inset(4% 0% 0% 0%)", scale: 1.06 }}
-          animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 z-0"
-        >
-          <Image
-            src={settings.heroImage}
-            alt={`${settings.hotelName} - ${settings.city}`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#222426]/90 via-[#222426]/45 to-[#222426]/25" />
-        </motion.div>
-
-        {/* Hero Copy */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 pb-24 sm:pb-28 pt-28">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/85 mb-5"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
-              NECOCHEA · COSTA ATLÁNTICA
-            </span>
-            <span className="hidden sm:inline text-white/40">|</span>
-            <span className="inline-flex items-center gap-1.5 text-white/75">
-              <Clock className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
-              Check-in {settings.checkInTime} · Check-out {settings.checkOutTime}
-            </span>
-          </motion.div>
-
-          <h1 className="font-serif font-normal text-white tracking-[-0.02em] leading-[1.02] text-[clamp(2.5rem,5.5vw,4.75rem)] max-w-4xl">
-            {headlineLines.map((line, i) => (
-              <span key={line} className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: 0.25 + i * 0.14,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="block"
-                >
-                  {line}
-                </motion.span>
+    <section className="relative bg-[#F6F4F0] pb-14 sm:pb-16">
+      <div className="relative bg-[#222426] text-white pt-24 sm:pt-28 pb-20 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Clean Editorial Copy */}
+          <div className="lg:col-span-5">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] uppercase tracking-[0.2em] text-white/80 mb-5"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
+                NECOCHEA · COSTA ATLÁNTICA
               </span>
-            ))}
-          </h1>
+              <span className="text-white/30">|</span>
+              <span className="inline-flex items-center gap-1.5 text-white/70">
+                <Clock className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
+                In {settings.checkInTime} · Out {settings.checkOutTime}
+              </span>
+            </motion.div>
 
-          <motion.p
+            <h1 className="font-serif font-normal text-white tracking-[-0.02em] leading-[1.02] text-[clamp(2.4rem,4.5vw,4rem)]">
+              {headlineLines.map((line, i) => (
+                <span key={line} className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.18 + i * 0.12,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="mt-5 text-sm sm:text-base text-white/80 max-w-md leading-relaxed"
+            >
+              {settings.heroSubtitle}
+            </motion.p>
+          </div>
+
+          {/* Right: Crisp Uncropped 4:3 Reception Photo (no stretching, no dark wash) */}
+          <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-            className="mt-5 text-sm sm:text-lg text-white/85 max-w-xl leading-relaxed"
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
           >
-            {settings.heroSubtitle}
-          </motion.p>
+            <div className="relative aspect-[4/3] w-full max-w-[780px] lg:ml-auto overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)] bg-[#1A1B1D]">
+              <Image
+                src={settings.heroImage}
+                alt={`${settings.hotelName} - Hall y recepción`}
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 780px"
+                className="object-cover object-center"
+              />
+            </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Floating Capsule Reservation Bar overlapping bottom edge of Hero */}
+      {/* Floating Capsule Reservation Bar overlapping bottom edge */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto max-w-5xl px-4 sm:px-8 -mt-12 sm:-mt-14"
+        transition={{ duration: 0.65, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-20 mx-auto max-w-5xl px-4 sm:px-8 -mt-10 sm:-mt-12"
       >
         <form
           onSubmit={handleSubmit}
