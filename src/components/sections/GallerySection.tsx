@@ -81,7 +81,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
           </div>
 
           {/* Animated Filter Pills with Framer Motion layoutId */}
-          <div className="inline-flex flex-wrap gap-1.5 bg-white border border-[#E3DFD7] p-1.5 rounded-full self-start">
+          <div className="inline-flex flex-wrap gap-1 sm:gap-1.5 bg-white border border-[#E3DFD7] p-1 sm:p-1.5 rounded-2xl sm:rounded-full self-start">
             {FILTER_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -92,7 +92,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
                     setSelectedCategory(cat);
                     setLightboxIndex(null);
                   }}
-                  className={`relative min-h-[38px] px-4 text-xs uppercase tracking-[0.14em] rounded-full transition-colors cursor-pointer ${
+                  className={`relative min-h-[38px] px-3 sm:px-4 text-[11px] sm:text-xs uppercase tracking-[0.14em] rounded-full transition-colors cursor-pointer ${
                     active ? "text-white" : "text-[#5E5C58] hover:text-[#1D1F21]"
                   }`}
                 >

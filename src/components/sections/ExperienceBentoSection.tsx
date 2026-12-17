@@ -311,7 +311,7 @@ export function ExperienceBentoSection({
                   index: 0,
                 })
               }
-              className={`${item.spanClass} group relative overflow-hidden rounded-2xl bg-white border border-[#E3DFD7] hover:border-[#B06E3B]/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,33,40,0.04)] cursor-pointer`}
+              className={`${item.spanClass} min-h-[250px] group relative overflow-hidden rounded-2xl bg-white border border-[#E3DFD7] hover:border-[#B06E3B]/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,33,40,0.04)] cursor-pointer`}
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -338,7 +338,7 @@ export function ExperienceBentoSection({
               </div>
 
               <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end text-white">
-                <span className="inline-block self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] uppercase tracking-[0.18em] text-white/95 mb-2.5">
+                <span className="inline-block self-start max-w-[calc(100%-3rem)] px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] uppercase tracking-[0.18em] text-white/95 mb-2.5">
                   {item.tag}
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl font-normal leading-tight">
