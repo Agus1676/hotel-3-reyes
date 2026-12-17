@@ -18,7 +18,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hotel3reyes.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tresreyeshotel.com.ar";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

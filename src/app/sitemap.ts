@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SEED_ROOMS } from "@/lib/seed-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hotel3reyes.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tresreyeshotel.com.ar";
 
   const roomRoutes: MetadataRoute.Sitemap = SEED_ROOMS.map((room) => ({
     url: `${baseUrl}/habitaciones/${room.slug}`,

@@ -11,7 +11,7 @@ export default async function HomePage() {
     : SEED_HOTEL_DATA;
 
   const { settings, rooms } = initialData;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hotel3reyes.vercel.app";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tresreyeshotel.com.ar";
 
   const jsonLd = {
     "@context": "https://schema.org",
