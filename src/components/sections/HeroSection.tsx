@@ -86,15 +86,15 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.15 }}
-            className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/90 mb-4"
+            className="inline-flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-4 py-2 rounded-full bg-[#1A1B1D]/78 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-white mb-5 shadow-md"
           >
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={2} />
               NECOCHEA · COSTA ATLÁNTICA
             </span>
-            <span className="hidden sm:inline text-white/40">|</span>
-            <span className="inline-flex items-center gap-1.5 text-white/80">
-              <Clock className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
+            <span className="hidden sm:inline text-white/35">|</span>
+            <span className="inline-flex items-center gap-1.5 text-white/90">
+              <Clock className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={2} />
               Check-in {settings.checkInTime} · Check-out {settings.checkOutTime}
             </span>
           </motion.div>
