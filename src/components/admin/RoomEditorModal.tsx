@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Upload, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Star, Trash2, Upload, X } from "lucide-react";
 import { dataService } from "@/lib/data-service";
 import { slugify } from "@/lib/format";
 import type { Room } from "@/types/hotel";
@@ -12,6 +12,16 @@ interface RoomEditorModalProps {
   nextSortOrder: number;
   onSave: (room: Room) => Promise<void>;
   onClose: () => void;
+}
+
+function buildInitialPhotos(room: Room | null): string[] {
+  if (!room) {
+    return ["/images/rooms/matrimonial-1.jpg"];
+  }
+  const combined = [room.featuredImage, ...(room.galleryImages ?? [])].filter(
+    Boolean
+  );
+  return Array.from(new Set(combined));
 }
 
 export function RoomEditorModal({
@@ -31,23 +41,50 @@ export function RoomEditorModal({
   const [description, setDescription] = useState(room?.description ?? "");
   const [capacity, setCapacity] = useState(room?.capacity ?? 2);
   const [areaSqm, setAreaSqm] = useState(room?.areaSqm ?? 28);
-  const [beds, setBeds] = useState(room?.beds ?? "1 Cama Queen");
+  const [beds, setBeds] = useState(room?.beds ?? "1 Cama Matrimonial");
   const [ratePerNight, setRatePerNight] = useState(room?.ratePerNight ?? 100000);
   const [showRate, setShowRate] = useState(room?.showRate ?? true);
   const [available, setAvailable] = useState(room?.available ?? true);
-  const [featuredImage, setFeaturedImage] = useState(
-    room?.featuredImage ??
-      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=80"
-  );
-  const [galleryText, setGalleryText] = useState(
-    room?.galleryImages.join("\n") ?? ""
-  );
+  const [photos, setPhotos] = useState<string[]>(() => buildInitialPhotos(room));
+  const [newPhotoUrl, setNewPhotoUrl] = useState("");
   const [amenitiesText, setAmenitiesText] = useState(
     room?.amenities.join("\n") ??
-      "Desayuno artesanal incluido\nWi-Fi de fibra óptica\nClimatización individual"
+      "Desayuno artesanal incluido\nWi-Fi de fibra óptica\nBaño privado completo"
   );
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+
+  const movePhoto = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= photos.length) return;
+    setPhotos((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(index, 1);
+      next.splice(target, 0, moved);
+      return next;
+    });
+  };
+
+  const makeFeatured = (index: number) => {
+    if (index <= 0 || index >= photos.length) return;
+    setPhotos((prev) => {
+      const next = [...prev];
+      const [chosen] = next.splice(index, 1);
+      return [chosen, ...next];
+    });
+  };
+
+  const removePhoto = (index: number) => {
+    if (photos.length <= 1) return;
+    setPhotos((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleAddUrl = () => {
+    const url = newPhotoUrl.trim();
+    if (!url) return;
+    setPhotos((prev) => (prev.includes(url) ? prev : [...prev, url]));
+    setNewPhotoUrl("");
+  };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -55,21 +92,19 @@ export function RoomEditorModal({
     setUploading(true);
     try {
       const url = await dataService.uploadImage(file);
-      setFeaturedImage(url);
+      setPhotos((prev) => [...prev, url]);
     } finally {
       setUploading(false);
+      e.target.value = "";
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (photos.length === 0) return;
     setSaving(true);
     try {
       const finalSlug = slug.trim() || slugify(name) || `room-${Date.now()}`;
-      const galleryImages = galleryText
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean);
       const amenities = amenitiesText
         .split("\n")
         .map((s) => s.trim())
@@ -88,9 +123,8 @@ export function RoomEditorModal({
         ratePerNight: Number(ratePerNight),
         currency: room?.currency ?? currency,
         showRate,
-        featuredImage: featuredImage.trim(),
-        galleryImages:
-          galleryImages.length > 0 ? galleryImages : [featuredImage.trim()],
+        featuredImage: photos[0],
+        galleryImages: photos,
         amenities,
         available,
         sortOrder: room?.sortOrder ?? nextSortOrder,
@@ -108,7 +142,7 @@ export function RoomEditorModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-[#F9F8F6] border border-[#E2DDD5] rounded-sm w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8">
+      <div className="bg-[#F9F8F6] border border-[#E2DDD5] rounded-sm w-full max-w-3xl max-h-[92vh] overflow-y-auto p-6 sm:p-8">
         <div className="flex items-center justify-between pb-4 border-b border-[#E2DDD5]">
           <h2 className="font-serif text-2xl sm:text-3xl text-[#1A1918]">
             {isNew ? "Nueva habitación" : `Editar: ${room.name}`}
@@ -276,21 +310,116 @@ export function RoomEditorModal({
             />
           </div>
 
-          <div>
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1.5">
-              Foto principal (URL o subir archivo)
-            </label>
-            <div className="flex gap-2">
+          {/* Interactive Photo Order Manager */}
+          <div className="border border-[#E2DDD5] bg-[#EFECE6] rounded-sm p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="text-xs uppercase tracking-[0.14em] text-[#1A1918] font-semibold">
+                  Orden de fotos ({photos.length})
+                </p>
+                <p className="text-xs text-[#5C5852]">
+                  La foto #1 es la portada principal en la web. Usá las flechas
+                  para reordenar.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              {photos.map((photoUrl, idx) => (
+                <div
+                  key={`${photoUrl}-${idx}`}
+                  className="bg-white border border-[#E2DDD5] rounded-sm p-2.5 flex items-center gap-3"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photoUrl}
+                    alt={`Foto ${idx + 1}`}
+                    className="w-20 h-14 object-cover rounded-sm bg-[#EFECE6] shrink-0"
+                  />
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-sm font-medium ${
+                          idx === 0
+                            ? "bg-[#1B2A41] text-[#F9F8F6]"
+                            : "bg-[#EFECE6] text-[#5C5852]"
+                        }`}
+                      >
+                        {idx === 0 ? "#1 Portada" : `#${idx + 1}`}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#5C5852] truncate">
+                      {photoUrl}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    {idx > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => makeFeatured(idx)}
+                        title="Poner como portada (#1)"
+                        className="min-w-[36px] min-h-[36px] px-2 border border-[#E2DDD5] hover:border-[#8C6D46] text-[#8C6D46] rounded-sm inline-flex items-center justify-center cursor-pointer"
+                      >
+                        <Star className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => movePhoto(idx, -1)}
+                      disabled={idx === 0}
+                      title="Subir"
+                      aria-label="Subir foto"
+                      className="min-w-[36px] min-h-[36px] border border-[#E2DDD5] hover:border-[#1A1918] disabled:opacity-35 rounded-sm inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => movePhoto(idx, 1)}
+                      disabled={idx === photos.length - 1}
+                      title="Bajar"
+                      aria-label="Bajar foto"
+                      className="min-w-[36px] min-h-[36px] border border-[#E2DDD5] hover:border-[#1A1918] disabled:opacity-35 rounded-sm inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removePhoto(idx)}
+                      disabled={photos.length <= 1}
+                      title="Quitar foto"
+                      aria-label="Quitar foto"
+                      className="min-w-[36px] min-h-[36px] border border-[#E2DDD5] hover:border-[#991B1B] text-[#991B1B] disabled:opacity-35 rounded-sm inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Add new photo by URL or Upload */}
+            <div className="pt-2 flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
-                required
-                value={featuredImage}
-                onChange={(e) => setFeaturedImage(e.target.value)}
-                className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
+                value={newPhotoUrl}
+                onChange={(e) => setNewPhotoUrl(e.target.value)}
+                placeholder="Pegar URL de foto (/images/rooms/... o https://...)"
+                className="flex-1 min-h-[40px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
               />
-              <label className="min-h-[44px] px-4 border border-[#E2DDD5] bg-[#EFECE6] hover:bg-[#E2DDD5] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
-                <Upload className="w-4 h-4" strokeWidth={1.5} />
-                {uploading ? "Subiendo..." : "Subir"}
+              <button
+                type="button"
+                onClick={handleAddUrl}
+                className="min-h-[40px] px-3.5 bg-white border border-[#E2DDD5] hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
+                Agregar URL
+              </button>
+              <label className="min-h-[40px] px-3.5 border border-[#E2DDD5] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                <Upload className="w-3.5 h-3.5" strokeWidth={1.75} />
+                {uploading ? "Subiendo..." : "Subir archivo"}
                 <input
                   type="file"
                   accept="image/*"
@@ -301,31 +430,16 @@ export function RoomEditorModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1.5">
-                Galería de fotos (una URL por línea)
-              </label>
-              <textarea
-                rows={4}
-                value={galleryText}
-                onChange={(e) => setGalleryText(e.target.value)}
-                placeholder="https://..."
-                className="w-full p-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1.5">
-                Comodidades (una por línea)
-              </label>
-              <textarea
-                rows={4}
-                value={amenitiesText}
-                onChange={(e) => setAmenitiesText(e.target.value)}
-                className="w-full p-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
-              />
-            </div>
+          <div>
+            <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1.5">
+              Comodidades (una por línea)
+            </label>
+            <textarea
+              rows={4}
+              value={amenitiesText}
+              onChange={(e) => setAmenitiesText(e.target.value)}
+              className="w-full p-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
+            />
           </div>
 
           <div className="pt-4 border-t border-[#E2DDD5] flex justify-end gap-3">

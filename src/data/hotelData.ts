@@ -52,6 +52,11 @@ export const HOTEL_IMAGES = {
     quintuple2: "/images/rooms/quintuple-2.jpg",
     quintuple3: "/images/rooms/quintuple-3.jpg",
     quintuple4: "/images/rooms/quintuple-4.jpg",
+    suite1: "/images/rooms/suite-1.jpg",
+    suite2: "/images/rooms/suite-2.jpg",
+    suiteMatrimonial: "/images/rooms/suite-matrimonial.jpg",
+    suite5: "/images/rooms/suite-5.jpg",
+    suiteBano: "/images/rooms/suite-bano.jpg",
     suiteJardin:
       "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=80",
     detalle:
@@ -347,6 +352,40 @@ export const SEED_ROOMS: Room[] = [
     sortOrder: 3,
   },
   {
+    id: "room-suite",
+    slug: "suite",
+    name: "Suite",
+    category: "Hasta 4 personas",
+    shortDescription:
+      "Dos ambientes comunicados con 1 cama matrimonial + 2 camas individuales, mesa comedor, TV y baño privado.",
+    description:
+      "Amplia Suite de dos ambientes comunicados ideal para familias: cuenta con 1 cama matrimonial en el dormitorio principal y 2 camas individuales en el segundo ambiente con mesa comedor, escritorio, aire acondicionado, calefacción por radiador, TV pantalla plana y baño privado completo.",
+    capacity: 4,
+    areaSqm: 42,
+    beds: "1 Matrimonial + 2 Individuales",
+    ratePerNight: 148000,
+    currency: "ARS",
+    showRate: true,
+    featuredImage: HOTEL_IMAGES.rooms.suite1,
+    galleryImages: [
+      HOTEL_IMAGES.rooms.suite1,
+      HOTEL_IMAGES.rooms.suiteMatrimonial,
+      HOTEL_IMAGES.rooms.suite2,
+      HOTEL_IMAGES.rooms.suite5,
+      HOTEL_IMAGES.rooms.suiteBano,
+    ],
+    amenities: [
+      "1 cama matrimonial + 2 camas individuales",
+      "Dos ambientes comunicados",
+      "Desayuno artesanal incluido",
+      "Wi-Fi de fibra óptica",
+      "Aire acondicionado y radiador",
+      "Mesa comedor y baño privado",
+    ],
+    available: true,
+    sortOrder: 4,
+  },
+  {
     id: "room-suite-familiar",
     slug: "quintuple",
     name: "Quíntuple",
@@ -377,7 +416,7 @@ export const SEED_ROOMS: Room[] = [
       "Placar amplio y baño privado",
     ],
     available: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
 ];
 
