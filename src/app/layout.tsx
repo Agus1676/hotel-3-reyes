@@ -75,7 +75,7 @@ export default function RootLayout({
       lang="es-AR"
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#F6F3EC] text-[#162024] overflow-x-hidden flex flex-col">
+      <body className="min-h-screen bg-[#F6F4F0] text-[#1D1F21] overflow-x-hidden flex flex-col">
         {children}
       </body>
     </html>

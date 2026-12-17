@@ -16,7 +16,7 @@ export function HomeClient() {
   const [bookingQuery, setBookingQuery] = useState<BookingQuery | null>(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F3EC]">
+    <div className="min-h-screen flex flex-col bg-[#F6F4F0]">
       <Navbar settings={data.settings} transparentOnTop />
       <main className="flex-1">
         <HeroSection

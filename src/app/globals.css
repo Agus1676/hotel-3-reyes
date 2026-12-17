@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg-dark: #0F2128;
-  --bg-light: #F6F3EC;
+  --bg-dark: #222426;
+  --bg-light: #F6F4F0;
   --surface: #FFFFFF;
-  --border-subtle: #E5DFD3;
-  --accent: #C67A52;
-  --accent-hover: #B06640;
-  --text-primary: #162024;
-  --text-secondary: #5A656A;
+  --border-subtle: #E3DFD7;
+  --accent: #B06E3B;
+  --accent-hover: #965B2E;
+  --text-primary: #1D1F21;
+  --text-secondary: #5E5C58;
 }
 
 @theme inline {
@@ -37,8 +37,8 @@ body {
 }
 
 ::selection {
-  background-color: #0F2128;
-  color: #F6F3EC;
+  background-color: #222426;
+  color: #F6F4F0;
 }
 
 /* Native date input fixes for mobile iOS/Android */

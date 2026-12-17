@@ -68,20 +68,20 @@ export function GallerySection({ photos }: GallerySectionProps) {
     lightboxIndex !== null ? visiblePhotos[lightboxIndex] ?? null : null;
 
   return (
-    <section id="galeria" className="py-16 sm:py-24 bg-[#F6F3EC]">
+    <section id="galeria" className="py-16 sm:py-24 bg-[#F6F4F0]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.22em] text-[#C67A52] font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#B06E3B] font-semibold">
               Recorrido visual
             </span>
-            <h2 className="mt-2 font-serif font-normal text-[#162024] text-[clamp(2rem,4vw,3.25rem)] leading-[1.08]">
+            <h2 className="mt-2 font-serif font-normal text-[#1D1F21] text-[clamp(2rem,4vw,3.25rem)] leading-[1.08]">
               Galería del Hotel
             </h2>
           </div>
 
           {/* Animated Filter Pills with Framer Motion layoutId */}
-          <div className="inline-flex flex-wrap gap-1.5 bg-white border border-[#E5DFD3] p-1.5 rounded-full self-start">
+          <div className="inline-flex flex-wrap gap-1.5 bg-white border border-[#E3DFD7] p-1.5 rounded-full self-start">
             {FILTER_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -93,14 +93,14 @@ export function GallerySection({ photos }: GallerySectionProps) {
                     setLightboxIndex(null);
                   }}
                   className={`relative min-h-[38px] px-4 text-xs uppercase tracking-[0.14em] rounded-full transition-colors cursor-pointer ${
-                    active ? "text-white" : "text-[#5A656A] hover:text-[#162024]"
+                    active ? "text-white" : "text-[#5E5C58] hover:text-[#1D1F21]"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="galleryFilterPill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 bg-[#0F2128] rounded-full"
+                      className="absolute inset-0 bg-[#222426] rounded-full"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
@@ -123,7 +123,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
               onClick={() => setLightboxIndex(idx)}
-              className="group cursor-pointer bg-white border border-[#E5DFD3] rounded-2xl overflow-hidden hover:border-[#C67A52]/60 transition-colors shadow-[0_6px_24px_rgba(15,33,40,0.04)]"
+              className="group cursor-pointer bg-white border border-[#E3DFD7] rounded-2xl overflow-hidden hover:border-[#B06E3B]/60 transition-colors shadow-[0_6px_24px_rgba(15,33,40,0.04)]"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECE8DF]">
                 <Image
@@ -133,15 +133,15 @@ export function GallerySection({ photos }: GallerySectionProps) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0F2128]/65 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#222426]/65 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <Expand className="w-4 h-4" strokeWidth={1.75} />
                 </div>
               </div>
               <figcaption className="px-4 py-3.5 flex items-center justify-between gap-3">
-                <span className="text-xs sm:text-sm text-[#162024] font-medium truncate">
+                <span className="text-xs sm:text-sm text-[#1D1F21] font-medium truncate">
                   {photo.caption}
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.14em] text-[#C67A52] font-semibold shrink-0">
+                <span className="text-[10px] uppercase tracking-[0.14em] text-[#B06E3B] font-semibold shrink-0">
                   {photo.category}
                 </span>
               </figcaption>
@@ -157,7 +157,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0F2128]/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#222426]/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.caption}
@@ -177,7 +177,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
                 type="button"
                 onClick={handleClose}
                 aria-label="Cerrar visor"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#C67A52] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#B06E3B] cursor-pointer"
               >
                 <X className="w-6 h-6" strokeWidth={1.75} />
               </button>
@@ -191,7 +191,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Foto anterior"
-                className="absolute left-0 sm:left-2 z-10 min-w-[44px] min-h-[44px] rounded-full bg-[#0F2128]/80 border border-white/20 text-white flex items-center justify-center hover:bg-[#C67A52] transition-colors cursor-pointer"
+                className="absolute left-0 sm:left-2 z-10 min-w-[44px] min-h-[44px] rounded-full bg-[#222426]/80 border border-white/20 text-white flex items-center justify-center hover:bg-[#B06E3B] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" strokeWidth={1.75} />
               </button>
@@ -210,7 +210,7 @@ export function GallerySection({ photos }: GallerySectionProps) {
                 type="button"
                 onClick={handleNext}
                 aria-label="Foto siguiente"
-                className="absolute right-0 sm:right-2 z-10 min-w-[44px] min-h-[44px] rounded-full bg-[#0F2128]/80 border border-white/20 text-white flex items-center justify-center hover:bg-[#C67A52] transition-colors cursor-pointer"
+                className="absolute right-0 sm:right-2 z-10 min-w-[44px] min-h-[44px] rounded-full bg-[#222426]/80 border border-white/20 text-white flex items-center justify-center hover:bg-[#B06E3B] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" strokeWidth={1.75} />
               </button>

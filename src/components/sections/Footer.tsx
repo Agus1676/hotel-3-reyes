@@ -25,7 +25,7 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <>
-      <footer className="bg-[#0F2128] text-white border-t border-white/10 pb-20 md:pb-8 pt-10">
+      <footer className="bg-[#222426] text-white border-t border-white/10 pb-20 md:pb-8 pt-10">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
             <div>
@@ -66,7 +66,7 @@ export function Footer({ settings }: FooterProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] px-4 bg-[#C67A52] hover:bg-[#B06640] text-white rounded-full inline-flex items-center gap-1.5 font-medium transition-colors"
+                className="min-h-[38px] px-4 bg-[#B06E3B] hover:bg-[#965B2E] text-white rounded-full inline-flex items-center gap-1.5 font-medium transition-colors"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5" />
                 WhatsApp
@@ -84,12 +84,12 @@ export function Footer({ settings }: FooterProps) {
       </footer>
 
       {/* Mobile-only Sticky Bottom Action Bar */}
-      <div className="md:hidden sticky bottom-0 z-40 bg-[#0F2128]/92 backdrop-blur-md border-t border-white/15 px-4 py-3">
+      <div className="md:hidden sticky bottom-0 z-40 bg-[#222426]/92 backdrop-blur-md border-t border-white/15 px-4 py-3">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full min-h-[44px] bg-[#C67A52] hover:bg-[#B06640] text-white text-xs uppercase tracking-[0.15em] font-semibold rounded-full flex items-center justify-center gap-2 shadow-lg transition-colors"
+          className="w-full min-h-[44px] bg-[#B06E3B] hover:bg-[#965B2E] text-white text-xs uppercase tracking-[0.15em] font-semibold rounded-full flex items-center justify-center gap-2 shadow-lg transition-colors"
         >
           <WhatsAppIcon className="w-4 h-4" />
           Consultar Disponibilidad

@@ -36,7 +36,7 @@ export interface AmenitySlide {
  * Reemplazar estas URLs por las fotografías reales del hotel cuando estén listas.
  */
 export const HOTEL_IMAGES = {
-  hero: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85",
+  hero: "/images/hall/hall-recepcion.jpg",
   rooms: {
     dobleEstandar:
       "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=80",
@@ -54,8 +54,8 @@ export const HOTEL_IMAGES = {
       "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=80",
     desayunoCafe:
       "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80",
-    recepcion:
-      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80",
+    recepcion: "/images/hall/hall-vista.jpg",
+    hallEstar: "/images/hall/hall-estar.jpg",
     costa:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
     balneario:
@@ -388,7 +388,7 @@ export const SEED_GALLERY: GalleryPhoto[] = [
   {
     id: "gal-1",
     url: HOTEL_IMAGES.hero,
-    caption: "Galería y patio soleado del hotel",
+    caption: "Recepción principal de Hotel 3 Reyes",
     category: "Espacios",
     aspect: "landscape",
     sortOrder: 1,
@@ -411,24 +411,24 @@ export const SEED_GALLERY: GalleryPhoto[] = [
   },
   {
     id: "gal-4",
-    url: HOTEL_IMAGES.rooms.tripleSuperior,
-    caption: "Triple Superior con sector de descanso",
-    category: "Habitaciones",
+    url: HOTEL_IMAGES.experience.hallEstar,
+    caption: "Hall de estar y recepción del hotel",
+    category: "Espacios",
     aspect: "landscape",
     sortOrder: 4,
   },
   {
     id: "gal-5",
-    url: HOTEL_IMAGES.experience.desayunoCafe,
-    caption: "Café de especialidad cada mañana",
-    category: "Desayuno",
+    url: HOTEL_IMAGES.rooms.tripleSuperior,
+    caption: "Triple Superior con sector de descanso",
+    category: "Habitaciones",
     aspect: "landscape",
     sortOrder: 5,
   },
   {
     id: "gal-6",
-    url: HOTEL_IMAGES.experience.espacios,
-    caption: "Espacios comunes rodeados de verde",
+    url: HOTEL_IMAGES.experience.recepcion,
+    caption: "Vista del hall central y atención 24 hs",
     category: "Espacios",
     aspect: "landscape",
     sortOrder: 6,

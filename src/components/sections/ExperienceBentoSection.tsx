@@ -32,7 +32,7 @@ export function ExperienceBentoSection() {
   };
 
   return (
-    <section id="experiencia" className="py-16 sm:py-24 bg-[#F6F3EC]">
+    <section id="experiencia" className="py-16 sm:py-24 bg-[#F6F4F0]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -42,14 +42,14 @@ export function ExperienceBentoSection() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12"
         >
           <div>
-            <span className="text-[11px] uppercase tracking-[0.22em] text-[#C67A52] font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#B06E3B] font-semibold">
               La experiencia
             </span>
-            <h2 className="mt-2 font-serif font-normal text-[#162024] text-[clamp(2rem,4vw,3.25rem)] leading-[1.08]">
+            <h2 className="mt-2 font-serif font-normal text-[#1D1F21] text-[clamp(2rem,4vw,3.25rem)] leading-[1.08]">
               Hospitalidad costera sin artificios
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#5A656A] max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5E5C58] max-w-md leading-relaxed">
             Pensado para disfrutar Necochea todo el año: balneario privado,
             piscina y ubicación privilegiada a pasos de la peatonal.
           </p>
@@ -65,7 +65,7 @@ export function ExperienceBentoSection() {
             transition={{ duration: 0.55 }}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="md:col-span-7 md:row-span-2 min-h-[340px] md:min-h-0 relative overflow-hidden rounded-2xl bg-[#0F2128] border border-[#E5DFD3] hover:border-[#C67A52]/60 transition-colors shadow-[0_8px_30px_rgba(15,33,40,0.06)]"
+            className="md:col-span-7 md:row-span-2 min-h-[340px] md:min-h-0 relative overflow-hidden rounded-2xl bg-[#222426] border border-[#E3DFD7] hover:border-[#B06E3B]/60 transition-colors shadow-[0_8px_30px_rgba(15,33,40,0.06)]"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -83,7 +83,7 @@ export function ExperienceBentoSection() {
                   sizes="(max-width: 768px) 100vw, 58vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/92 via-[#0F2128]/40 to-[#0F2128]/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#222426]/92 via-[#222426]/40 to-[#222426]/15" />
               </motion.div>
             </AnimatePresence>
 
@@ -98,7 +98,7 @@ export function ExperienceBentoSection() {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Anterior"
-                  className="w-9 h-9 rounded-full bg-[#0F2128]/65 hover:bg-[#C67A52] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#222426]/65 hover:bg-[#B06E3B] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -106,7 +106,7 @@ export function ExperienceBentoSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Siguiente"
-                  className="w-9 h-9 rounded-full bg-[#0F2128]/65 hover:bg-[#C67A52] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#222426]/65 hover:bg-[#B06E3B] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -141,7 +141,7 @@ export function ExperienceBentoSection() {
                     aria-label={s.title}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       idx === slideIndex
-                        ? "w-8 bg-[#C67A52]"
+                        ? "w-8 bg-[#B06E3B]"
                         : "w-2 bg-white/35 hover:bg-white/60"
                     }`}
                   />
@@ -158,7 +158,7 @@ export function ExperienceBentoSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: (idx + 1) * 0.08 }}
-              className={`${item.spanClass} group relative overflow-hidden rounded-2xl bg-white border border-[#E5DFD3] hover:border-[#C67A52]/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,33,40,0.04)]`}
+              className={`${item.spanClass} group relative overflow-hidden rounded-2xl bg-white border border-[#E3DFD7] hover:border-[#B06E3B]/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,33,40,0.04)]`}
             >
               <Image
                 src={item.image}
@@ -167,7 +167,7 @@ export function ExperienceBentoSection() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/90 via-[#0F2128]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#222426]/90 via-[#222426]/40 to-transparent" />
 
               <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end text-white">
                 <span className="inline-block self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] uppercase tracking-[0.18em] text-white/95 mb-2.5">

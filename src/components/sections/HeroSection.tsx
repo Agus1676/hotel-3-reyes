@@ -38,8 +38,8 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
     : ["Descanso cerca del mar,", "con calma y calidez."];
 
   return (
-    <section className="relative bg-[#F6F3EC] pb-16 sm:pb-20">
-      <div className="relative min-h-[92svh] w-full flex flex-col justify-end overflow-hidden bg-[#0F2128]">
+    <section className="relative bg-[#F6F4F0] pb-16 sm:pb-20">
+      <div className="relative min-h-[92svh] w-full flex flex-col justify-end overflow-hidden bg-[#222426]">
         {/* Animated Background Image (clip-path + subtle scale) */}
         <motion.div
           initial={{ clipPath: "inset(4% 0% 0% 0%)", scale: 1.06 }}
@@ -55,7 +55,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/90 via-[#0F2128]/45 to-[#0F2128]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#222426]/90 via-[#222426]/45 to-[#222426]/25" />
         </motion.div>
 
         {/* Hero Copy */}
@@ -67,12 +67,12 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
             className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/85 mb-5"
           >
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#C67A52]" strokeWidth={1.75} />
+              <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
               NECOCHEA · COSTA ATLÁNTICA
             </span>
             <span className="hidden sm:inline text-white/40">|</span>
             <span className="inline-flex items-center gap-1.5 text-white/75">
-              <Clock className="w-3.5 h-3.5 text-[#C67A52]" strokeWidth={1.75} />
+              <Clock className="w-3.5 h-3.5 text-[#B06E3B]" strokeWidth={1.75} />
               Check-in {settings.checkInTime} · Check-out {settings.checkOutTime}
             </span>
           </motion.div>
@@ -116,14 +116,14 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
       >
         <form
           onSubmit={handleSubmit}
-          className="bg-white border border-[#E5DFD3] rounded-2xl md:rounded-full shadow-[0_20px_50px_-15px_rgba(15,33,40,0.22)] p-4 sm:p-3 md:pl-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 md:gap-2 items-center"
+          className="bg-white border border-[#E3DFD7] rounded-2xl md:rounded-full shadow-[0_20px_50px_-15px_rgba(15,33,40,0.22)] p-4 sm:p-3 md:pl-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 md:gap-2 items-center"
         >
-          <div className="md:col-span-3 flex flex-col px-2 md:border-r md:border-[#E5DFD3]">
+          <div className="md:col-span-3 flex flex-col px-2 md:border-r md:border-[#E3DFD7]">
             <label
               htmlFor="hero-checkin"
-              className="text-[10px] uppercase tracking-[0.18em] text-[#5A656A] font-medium flex items-center gap-1.5"
+              className="text-[10px] uppercase tracking-[0.18em] text-[#5E5C58] font-medium flex items-center gap-1.5"
             >
-              <Calendar className="w-3 h-3 text-[#C67A52]" strokeWidth={1.75} />
+              <Calendar className="w-3 h-3 text-[#B06E3B]" strokeWidth={1.75} />
               Check-in
             </label>
             <input
@@ -131,16 +131,16 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
               type="date"
               value={checkIn}
               onChange={(e) => setCheckIn(e.target.value)}
-              className="w-full min-h-[40px] bg-transparent text-sm text-[#162024] font-medium focus:outline-none"
+              className="w-full min-h-[40px] bg-transparent text-sm text-[#1D1F21] font-medium focus:outline-none"
             />
           </div>
 
-          <div className="md:col-span-3 flex flex-col px-2 md:border-r md:border-[#E5DFD3]">
+          <div className="md:col-span-3 flex flex-col px-2 md:border-r md:border-[#E3DFD7]">
             <label
               htmlFor="hero-checkout"
-              className="text-[10px] uppercase tracking-[0.18em] text-[#5A656A] font-medium flex items-center gap-1.5"
+              className="text-[10px] uppercase tracking-[0.18em] text-[#5E5C58] font-medium flex items-center gap-1.5"
             >
-              <Calendar className="w-3 h-3 text-[#C67A52]" strokeWidth={1.75} />
+              <Calendar className="w-3 h-3 text-[#B06E3B]" strokeWidth={1.75} />
               Check-out
             </label>
             <input
@@ -149,23 +149,23 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
               value={checkOut}
               min={checkIn || undefined}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full min-h-[40px] bg-transparent text-sm text-[#162024] font-medium focus:outline-none"
+              className="w-full min-h-[40px] bg-transparent text-sm text-[#1D1F21] font-medium focus:outline-none"
             />
           </div>
 
           <div className="md:col-span-3 flex flex-col px-2">
             <label
               htmlFor="hero-guests"
-              className="text-[10px] uppercase tracking-[0.18em] text-[#5A656A] font-medium flex items-center gap-1.5"
+              className="text-[10px] uppercase tracking-[0.18em] text-[#5E5C58] font-medium flex items-center gap-1.5"
             >
-              <Users className="w-3 h-3 text-[#C67A52]" strokeWidth={1.75} />
+              <Users className="w-3 h-3 text-[#B06E3B]" strokeWidth={1.75} />
               Huéspedes
             </label>
             <select
               id="hero-guests"
               value={guests}
               onChange={(e) => setGuests(Number(e.target.value))}
-              className="w-full min-h-[40px] bg-transparent text-sm text-[#162024] font-medium focus:outline-none cursor-pointer"
+              className="w-full min-h-[40px] bg-transparent text-sm text-[#1D1F21] font-medium focus:outline-none cursor-pointer"
             >
               <option value={1}>1 huésped</option>
               <option value={2}>2 huéspedes</option>
@@ -177,7 +177,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
           <div className="sm:col-span-2 md:col-span-3">
             <button
               type="submit"
-              className="w-full min-h-[48px] md:min-h-[52px] px-6 bg-[#C67A52] hover:bg-[#B06640] text-white text-xs uppercase tracking-[0.16em] font-semibold rounded-xl md:rounded-full transition-colors cursor-pointer"
+              className="w-full min-h-[48px] md:min-h-[52px] px-6 bg-[#B06E3B] hover:bg-[#965B2E] text-white text-xs uppercase tracking-[0.16em] font-semibold rounded-xl md:rounded-full transition-colors cursor-pointer"
             >
               Consultar
             </button>
@@ -192,7 +192,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0F2128]/75 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#222426]/75 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setSummaryOpen(false)}
           >
             <motion.div
@@ -200,14 +200,14 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white border border-[#E5DFD3] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl"
+              className="bg-white border border-[#E3DFD7] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#C67A52] font-medium">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#B06E3B] font-medium">
                     Reserva directa
                   </span>
-                  <h3 className="mt-1 font-serif text-3xl text-[#162024]">
+                  <h3 className="mt-1 font-serif text-3xl text-[#1D1F21]">
                     Tu consulta en {settings.hotelName}
                   </h3>
                 </div>
@@ -215,28 +215,28 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
                   type="button"
                   onClick={() => setSummaryOpen(false)}
                   aria-label="Cerrar resumen"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#5A656A] hover:text-[#162024] -mt-2 -mr-2 cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#5E5C58] hover:text-[#1D1F21] -mt-2 -mr-2 cursor-pointer"
                 >
                   <X className="w-5 h-5" strokeWidth={1.75} />
                 </button>
               </div>
 
-              <dl className="mt-6 divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] text-sm">
+              <dl className="mt-6 divide-y divide-[#E3DFD7] border-y border-[#E3DFD7] text-sm">
                 <div className="py-3 flex justify-between">
-                  <dt className="text-[#5A656A]">Check-in</dt>
-                  <dd className="font-medium text-[#162024]">
+                  <dt className="text-[#5E5C58]">Check-in</dt>
+                  <dd className="font-medium text-[#1D1F21]">
                     {checkIn ? formatDateAR(checkIn) : "A confirmar"}
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between">
-                  <dt className="text-[#5A656A]">Check-out</dt>
-                  <dd className="font-medium text-[#162024]">
+                  <dt className="text-[#5E5C58]">Check-out</dt>
+                  <dd className="font-medium text-[#1D1F21]">
                     {checkOut ? formatDateAR(checkOut) : "A confirmar"}
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between">
-                  <dt className="text-[#5A656A]">Huéspedes</dt>
-                  <dd className="font-medium text-[#162024]">
+                  <dt className="text-[#5E5C58]">Huéspedes</dt>
+                  <dd className="font-medium text-[#1D1F21]">
                     {guests} {guests === 1 ? "persona" : "personas"}
                   </dd>
                 </div>
@@ -247,7 +247,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[48px] bg-[#C67A52] hover:bg-[#B06640] text-white text-xs uppercase tracking-[0.16em] font-semibold rounded-full flex items-center justify-center gap-2 transition-colors"
+                  className="w-full min-h-[48px] bg-[#B06E3B] hover:bg-[#965B2E] text-white text-xs uppercase tracking-[0.16em] font-semibold rounded-full flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
                   Enviar consulta por WhatsApp
@@ -260,7 +260,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
                       .getElementById("habitaciones")
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="w-full min-h-[44px] border border-[#E5DFD3] hover:border-[#0F2128] text-[#162024] text-xs uppercase tracking-[0.16em] font-medium rounded-full transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] border border-[#E3DFD7] hover:border-[#222426] text-[#1D1F21] text-xs uppercase tracking-[0.16em] font-medium rounded-full transition-colors cursor-pointer"
                 >
                   Ver habitaciones disponibles
                 </button>

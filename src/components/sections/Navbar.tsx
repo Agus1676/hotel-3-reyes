@@ -40,7 +40,7 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isTransparent
           ? "bg-transparent text-white border-b border-white/10"
-          : "bg-[#0F2128]/90 backdrop-blur-md text-white border-b border-white/10 shadow-sm"
+          : "bg-[#222426]/90 backdrop-blur-md text-white border-b border-white/10 shadow-sm"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
@@ -67,7 +67,7 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-5 min-h-[42px] bg-[#C67A52] hover:bg-[#B06640] text-white text-xs uppercase tracking-[0.16em] font-medium rounded-full transition-colors"
+            className="inline-flex items-center justify-center px-5 min-h-[42px] bg-[#B06E3B] hover:bg-[#965B2E] text-white text-xs uppercase tracking-[0.16em] font-medium rounded-full transition-colors"
           >
             Reservar
           </a>
@@ -79,7 +79,7 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-4 min-h-[40px] bg-[#C67A52] hover:bg-[#B06640] text-white text-[11px] uppercase tracking-[0.14em] font-medium rounded-full transition-colors"
+            className="inline-flex items-center justify-center px-4 min-h-[40px] bg-[#B06E3B] hover:bg-[#965B2E] text-white text-[11px] uppercase tracking-[0.14em] font-medium rounded-full transition-colors"
           >
             Reservar
           </a>
@@ -107,7 +107,7 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden bg-[#0F2128] border-t border-white/10"
+            className="md:hidden overflow-hidden bg-[#222426] border-t border-white/10"
           >
             <nav className="px-5 py-5 flex flex-col divide-y divide-white/10">
               {NAV_LINKS.map((item) => (
