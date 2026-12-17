@@ -38,6 +38,10 @@ export interface AmenitySlide {
 export const HOTEL_IMAGES = {
   hero: "/images/hall/hall-recepcion.jpg",
   rooms: {
+    matrimonial1: "/images/rooms/matrimonial-1.jpg",
+    matrimonial2: "/images/rooms/matrimonial-2.jpg",
+    matrimonial3: "/images/rooms/matrimonial-3.jpg",
+    matrimonialBano: "/images/rooms/matrimonial-bano.jpg",
     dobleIndividual1: "/images/rooms/doble-individual-1.jpg",
     dobleIndividual2: "/images/rooms/doble-individual-2.jpg",
     dobleIndividualBano: "/images/rooms/doble-individual-bano.jpg",
@@ -246,6 +250,39 @@ export const SEED_SETTINGS: HotelSettings = {
 
 export const SEED_ROOMS: Room[] = [
   {
+    id: "room-matrimonial",
+    slug: "matrimonial",
+    name: "Matrimonial",
+    category: "Para 2 personas",
+    shortDescription:
+      "Cálida y luminosa, equipada con cama matrimonial, escritorio, aire acondicionado, calefacción por radiador y baño privado.",
+    description:
+      "Pensada para parejas o viajeros que buscan confort y tranquilidad. Cuenta con cama matrimonial, mesas de luz con veladores, escritorio con cajonera, TV pantalla plana, aire acondicionado, calefacción por radiador y baño privado completo.",
+    capacity: 2,
+    areaSqm: 22,
+    beds: "1 Cama Matrimonial",
+    ratePerNight: 88000,
+    currency: "ARS",
+    showRate: true,
+    featuredImage: HOTEL_IMAGES.rooms.matrimonial1,
+    galleryImages: [
+      HOTEL_IMAGES.rooms.matrimonial1,
+      HOTEL_IMAGES.rooms.matrimonial2,
+      HOTEL_IMAGES.rooms.matrimonial3,
+      HOTEL_IMAGES.rooms.matrimonialBano,
+    ],
+    amenities: [
+      "Desayuno artesanal incluido",
+      "Wi-Fi de fibra óptica",
+      "Aire acondicionado y radiador",
+      "TV pantalla plana",
+      "Escritorio de trabajo",
+      "Baño privado completo",
+    ],
+    available: true,
+    sortOrder: 1,
+  },
+  {
     id: "room-doble-estandar",
     slug: "doble-individual",
     name: "Doble Individual",
@@ -275,7 +312,7 @@ export const SEED_ROOMS: Room[] = [
       "Ropa blanca y toallas",
     ],
     available: true,
-    sortOrder: 1,
+    sortOrder: 2,
   },
   {
     id: "room-triple-superior",
@@ -307,7 +344,7 @@ export const SEED_ROOMS: Room[] = [
       "Ropa blanca y toallas",
     ],
     available: true,
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     id: "room-suite-familiar",
@@ -340,7 +377,7 @@ export const SEED_ROOMS: Room[] = [
       "Placar amplio y baño privado",
     ],
     available: true,
-    sortOrder: 3,
+    sortOrder: 4,
   },
 ];
 
