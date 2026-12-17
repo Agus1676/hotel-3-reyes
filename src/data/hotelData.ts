@@ -94,13 +94,13 @@ export const NECOCHEA_DISTANCES: NecocheaDistance[] = [
   },
   {
     place: "Playa y Balneario Privado (Av. 2)",
-    distance: "250 m",
-    mode: "3 min a pie",
+    distance: "150 m",
+    mode: "2 min a pie",
   },
   {
     place: "Parque Miguel Lillo",
-    distance: "650 m",
-    mode: "8 min a pie",
+    distance: "550 m",
+    mode: "6 min a pie",
   },
   {
     place: "Complejo Casino y Paseo Costero",
@@ -125,16 +125,16 @@ export const BENTO_CAROUSEL_SLIDES: BentoSlide[] = [
     tag: "Playa de Necochea",
     title: "Servicios balnearios privado",
     description:
-      "Acceso preferencial a nuestro balneario privado a 250 mts del hotel, con carpas, sombrillas y reposeras frente al mar.",
+      "Acceso preferencial a nuestro balneario privado a 150 mts del hotel, con carpas, sombrillas y reposeras frente al mar.",
     image: HOTEL_IMAGES.experience.balneario,
     sortOrder: 1,
   },
   {
     id: "bento-slide-peatonal",
     tag: "Villa Díaz Vélez",
-    title: "A pasos de la peatonal y a 250mts de la playa",
+    title: "A pasos de la peatonal y a 150 mts de la playa",
     description:
-      "Ubicación privilegiada en Calle 4 Bis N° 4123: salís caminando a la peatonal y estás a solo 250 metros de la costa.",
+      "Ubicación privilegiada en Calle 4 Bis N° 4123: salís caminando a la peatonal y estás a solo 150 metros de la costa.",
     image: HOTEL_IMAGES.experience.peatonal,
     sortOrder: 2,
   },
@@ -235,7 +235,7 @@ export const SEED_SETTINGS: HotelSettings = {
   heroImage: HOTEL_IMAGES.hero,
   heroTitle: "Descanso cerca del mar, con calma y calidez.",
   heroSubtitle:
-    "Habitaciones luminosas a pasos de la peatonal y a 250 mts del mar. Desayuno artesanal y atención directa en Necochea.",
+    "Habitaciones luminosas a pasos de la peatonal y a 150 mts del mar. Desayuno artesanal y atención directa en Necochea.",
   address: "Calle 4 Bis N° 4123",
   city: "Necochea, Buenos Aires",
   country: "Argentina",

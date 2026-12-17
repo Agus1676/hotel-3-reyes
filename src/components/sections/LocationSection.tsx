@@ -38,7 +38,7 @@ export function LocationSection({ settings }: LocationSectionProps) {
           </div>
           <p className="text-sm sm:text-base text-[#5E5C58] max-w-md leading-relaxed">
             {settings.address}, {settings.city}. A pasos de la peatonal y a
-            250 mts del mar, rodeado de arboledas y paseos costeros.
+            150 mts del mar, rodeado de arboledas y paseos costeros.
           </p>
         </div>
 
