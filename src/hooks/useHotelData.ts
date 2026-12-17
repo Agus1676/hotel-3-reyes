@@ -7,12 +7,14 @@ import type { HotelData } from "@/types/hotel";
 
 export function useHotelData() {
   const [data, setData] = useState<HotelData>(SEED_HOTEL_DATA);
+  const [mode, setMode] = useState<"neon" | "local">("local");
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
     try {
       const next = await dataService.getHotelData();
       setData(next);
+      setMode(dataService.getMode());
     } finally {
       setLoading(false);
     }
@@ -32,5 +34,5 @@ export function useHotelData() {
     };
   }, [refresh]);
 
-  return { data, loading, refresh };
+  return { data, mode, loading, refresh };
 }

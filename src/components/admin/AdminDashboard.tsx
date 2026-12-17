@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  AlertCircle,
   BedDouble,
   Check,
   Database,
@@ -34,9 +34,11 @@ type AdminTab = "rooms" | "services" | "gallery" | "settings";
 
 export function AdminDashboard() {
   const router = useRouter();
-  const { data, refresh } = useHotelData();
+  const { data, mode, refresh } = useHotelData();
   const [activeTab, setActiveTab] = useState<AdminTab>("rooms");
-  const [statusMessage, setStatusMessage] = useState("");
+  const [toast, setToast] = useState<{ type: "ok" | "err"; text: string } | null>(
+    null
+  );
 
   // Room Modal state
   const [editingRoom, setEditingRoom] = useState<Room | null | undefined>(
@@ -50,16 +52,17 @@ export function AdminDashboard() {
   const [newPhotoAspect, setNewPhotoAspect] = useState<
     "landscape" | "portrait" | "square"
   >("landscape");
+  const [uploadingGallery, setUploadingGallery] = useState(false);
 
   // Settings form state (synced on edit)
   const [settingsDraft, setSettingsDraft] = useState<HotelSettings | null>(null);
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [uploadingHero, setUploadingHero] = useState(false);
   const currentSettings = settingsDraft ?? data.settings;
 
-  const mode = dataService.getMode();
-
-  const notify = (msg: string) => {
-    setStatusMessage(msg);
-    setTimeout(() => setStatusMessage(""), 3500);
+  const notify = (text: string, type: "ok" | "err" = "ok") => {
+    setToast({ type, text });
+    setTimeout(() => setToast(null), 4000);
   };
 
   const handleLogout = async () => {
@@ -70,50 +73,71 @@ export function AdminDashboard() {
 
   // --- Rooms handlers ---
   const handleSaveRoom = async (room: Room) => {
-    await dataService.upsertRoom(room);
-    await refresh();
-    notify(`Habitación "${room.name}" guardada.`);
+    try {
+      await dataService.upsertRoom(room);
+      await refresh();
+      notify(`Habitación "${room.name}" guardada en ${mode === "neon" ? "Neon Postgres" : "Local"}.`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al guardar habitación.", "err");
+      throw err;
+    }
   };
 
   const handleDeleteRoom = async (room: Room) => {
     if (!window.confirm(`¿Eliminar "${room.name}"?`)) return;
-    await dataService.deleteRoom(room.id);
-    await refresh();
-    notify(`Habitación "${room.name}" eliminada.`);
+    try {
+      await dataService.deleteRoom(room.id);
+      await refresh();
+      notify(`Habitación "${room.name}" eliminada.`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al eliminar habitación.", "err");
+    }
   };
 
   const handleToggleRoomAvailable = async (room: Room) => {
-    await dataService.upsertRoom({ ...room, available: !room.available });
-    await refresh();
-    notify(
-      `${room.name}: ${!room.available ? "disponible" : "oculta del sitio"}.`
-    );
+    try {
+      await dataService.upsertRoom({ ...room, available: !room.available });
+      await refresh();
+      notify(
+        `${room.name}: ${!room.available ? "disponible" : "oculta del sitio"}.`
+      );
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al actualizar disponibilidad.", "err");
+    }
   };
 
   // --- Services handlers ---
   const handleUpdateService = async (service: ServiceItem) => {
-    await dataService.upsertService(service);
-    await refresh();
-    notify(`Servicio "${service.title}" actualizado.`);
+    try {
+      await dataService.upsertService(service);
+      await refresh();
+      notify(`Servicio "${service.title}" actualizado.`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al guardar servicio.", "err");
+    }
   };
 
   // --- Gallery handlers ---
   const handleAddGalleryPhoto = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPhotoUrl.trim()) return;
-    const photo: GalleryPhoto = {
-      id: crypto.randomUUID(),
-      url: newPhotoUrl.trim(),
-      caption: newPhotoCaption.trim() || "Hotel 3 Reyes",
-      category: newPhotoCategory,
-      aspect: newPhotoAspect,
-      sortOrder: data.gallery.length + 1,
-    };
-    await dataService.upsertGalleryPhoto(photo);
-    setNewPhotoUrl("");
-    setNewPhotoCaption("");
-    await refresh();
-    notify("Foto agregada a la galería.");
+    try {
+      const photo: GalleryPhoto = {
+        id: crypto.randomUUID(),
+        url: newPhotoUrl.trim(),
+        caption: newPhotoCaption.trim() || "Hotel 3 Reyes",
+        category: newPhotoCategory,
+        aspect: newPhotoAspect,
+        sortOrder: data.gallery.length + 1,
+      };
+      await dataService.upsertGalleryPhoto(photo);
+      setNewPhotoUrl("");
+      setNewPhotoCaption("");
+      await refresh();
+      notify("Foto agregada a la galería.");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al agregar foto.", "err");
+    }
   };
 
   const handleUploadGalleryFile = async (
@@ -121,23 +145,66 @@ export function AdminDashboard() {
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const url = await dataService.uploadImage(file);
-    setNewPhotoUrl(url);
+    setUploadingGallery(true);
+    try {
+      const url = await dataService.uploadImage(file);
+      setNewPhotoUrl(url);
+      notify("Imagen lista. Hacé clic en Agregar para publicarla.");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al procesar imagen.", "err");
+    } finally {
+      setUploadingGallery(false);
+      e.target.value = "";
+    }
   };
 
   const handleDeleteGalleryPhoto = async (photo: GalleryPhoto) => {
-    await dataService.deleteGalleryPhoto(photo.id);
-    await refresh();
-    notify("Foto eliminada de la galería.");
+    try {
+      await dataService.deleteGalleryPhoto(photo.id);
+      await refresh();
+      notify("Foto eliminada de la galería.");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al eliminar foto.", "err");
+    }
   };
 
   // --- Settings handlers ---
+  const handleUploadHeroImage = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingHero(true);
+    try {
+      const url = await dataService.uploadImage(file);
+      setSettingsDraft({ ...currentSettings, heroImage: url });
+      notify("Foto principal cargada. Presioná Guardar configuración.");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al subir foto.", "err");
+    } finally {
+      setUploadingHero(false);
+      e.target.value = "";
+    }
+  };
+
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
-    await dataService.saveSettings(currentSettings);
-    setSettingsDraft(null);
-    await refresh();
-    notify("Configuración general guardada.");
+    setSavingSettings(true);
+    try {
+      await dataService.saveSettings(currentSettings);
+      await refresh();
+      setSettingsDraft(null);
+      notify("Configuración guardada y publicada en la web.");
+    } catch (err) {
+      notify(
+        err instanceof Error
+          ? err.message
+          : "No se pudo guardar la configuración.",
+        "err"
+      );
+    } finally {
+      setSavingSettings(false);
+    }
   };
 
   const handleResetLocal = async () => {
@@ -218,10 +285,20 @@ export function AdminDashboard() {
       </header>
 
       {/* Toast Notification */}
-      {statusMessage && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#1B2A41] text-[#F9F8F6] px-4 py-3 rounded-sm text-xs uppercase tracking-[0.14em] flex items-center gap-2">
-          <Check className="w-4 h-4 text-[#EFECE6]" strokeWidth={1.5} />
-          {statusMessage}
+      {toast && (
+        <div
+          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-sm text-xs uppercase tracking-[0.14em] flex items-center gap-2 shadow-lg ${
+            toast.type === "err"
+              ? "bg-[#991B1B] text-white"
+              : "bg-[#1B2A41] text-[#F9F8F6]"
+          }`}
+        >
+          {toast.type === "err" ? (
+            <AlertCircle className="w-4 h-4" strokeWidth={1.5} />
+          ) : (
+            <Check className="w-4 h-4 text-[#EFECE6]" strokeWidth={1.5} />
+          )}
+          {toast.text}
         </div>
       )}
 
@@ -235,7 +312,7 @@ export function AdminDashboard() {
                   Habitaciones y Tarifas
                 </h1>
                 <p className="text-sm text-[#5C5852] mt-1">
-                  Administrá categorías, precios por noche, comodidades y
+                  Administrá categorías, precios por noche, orden de fotos y
                   visibilidad.
                 </p>
               </div>
@@ -256,12 +333,11 @@ export function AdminDashboard() {
                   className="bg-[#EFECE6] border border-[#E2DDD5] rounded-sm p-5 flex flex-col sm:flex-row gap-5"
                 >
                   <div className="relative w-full sm:w-40 aspect-[4/3] shrink-0 overflow-hidden rounded-sm bg-[#E2DDD5]">
-                    <Image
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={room.featuredImage}
                       alt={room.name}
-                      fill
-                      sizes="200px"
-                      className="object-cover"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-between">
@@ -307,7 +383,7 @@ export function AdminDashboard() {
                         className="min-h-[40px] px-3 bg-white border border-[#D8D1C6] hover:border-[#1A1918] text-xs rounded-sm inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        Editar
+                        Editar / Fotos
                       </button>
                       <button
                         type="button"
@@ -340,7 +416,7 @@ export function AdminDashboard() {
                 Servicios y Experiencia
               </h1>
               <p className="text-sm text-[#5C5852] mt-1">
-                Editá los textos e imágenes de cada bloque editorial de servicios.
+                Editá los textos y subí imágenes para cada servicio.
               </p>
             </div>
 
@@ -350,6 +426,7 @@ export function AdminDashboard() {
                   key={service.id}
                   service={service}
                   onSave={handleUpdateService}
+                  onError={(msg) => notify(msg, "err")}
                 />
               ))}
             </div>
@@ -364,7 +441,8 @@ export function AdminDashboard() {
                 Galería Fotográfica
               </h1>
               <p className="text-sm text-[#5C5852] mt-1">
-                Agregá o quitá fotografías del recorrido visual.
+                Subí fotos desde tu dispositivo o pegá una URL para agregarlas a
+                la galería.
               </p>
             </div>
 
@@ -374,7 +452,7 @@ export function AdminDashboard() {
             >
               <div className="lg:col-span-2">
                 <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1.5">
-                  URL de imagen o archivo
+                  Subir foto o pegar URL
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -382,11 +460,12 @@ export function AdminDashboard() {
                     required
                     value={newPhotoUrl}
                     onChange={(e) => setNewPhotoUrl(e.target.value)}
-                    placeholder="https://..."
+                    placeholder="https://... o subí una foto →"
                     className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
                   />
-                  <label className="min-h-[44px] px-3 border border-[#D8D1C6] bg-white hover:bg-[#F9F8F6] text-xs rounded-sm inline-flex items-center gap-1 cursor-pointer shrink-0">
+                  <label className="min-h-[44px] px-3.5 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
                     <Upload className="w-4 h-4" strokeWidth={1.5} />
+                    {uploadingGallery ? "..." : "Subir"}
                     <input
                       type="file"
                       accept="image/*"
@@ -405,7 +484,7 @@ export function AdminDashboard() {
                   type="text"
                   value={newPhotoCaption}
                   onChange={(e) => setNewPhotoCaption(e.target.value)}
-                  placeholder="Patio interno..."
+                  placeholder="Descripción breve..."
                   className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
                 />
               </div>
@@ -461,12 +540,11 @@ export function AdminDashboard() {
                   className="bg-[#EFECE6] border border-[#E2DDD5] rounded-sm overflow-hidden flex flex-col"
                 >
                   <div className="relative aspect-[4/3] w-full bg-[#E2DDD5]">
-                    <Image
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={photo.url}
                       alt={photo.caption}
-                      fill
-                      sizes="300px"
-                      className="object-cover"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
@@ -578,20 +656,32 @@ export function AdminDashboard() {
                 </div>
                 <div>
                   <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1.5">
-                    Imagen principal (URL)
+                    Imagen principal (URL o subir archivo)
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={currentSettings.heroImage}
-                    onChange={(e) =>
-                      setSettingsDraft({
-                        ...currentSettings,
-                        heroImage: e.target.value,
-                      })
-                    }
-                    className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={currentSettings.heroImage}
+                      onChange={(e) =>
+                        setSettingsDraft({
+                          ...currentSettings,
+                          heroImage: e.target.value,
+                        })
+                      }
+                      className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
+                    />
+                    <label className="min-h-[44px] px-3.5 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                      <Upload className="w-4 h-4" strokeWidth={1.5} />
+                      {uploadingHero ? "..." : "Subir"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleUploadHeroImage}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
                 </div>
               </div>
 
@@ -780,9 +870,10 @@ export function AdminDashboard() {
               <div className="pt-4 border-t border-[#D8D1C6] flex justify-end">
                 <button
                   type="submit"
-                  className="min-h-[46px] px-7 bg-[#1B2A41] hover:bg-[#142033] text-[#F9F8F6] text-xs uppercase tracking-[0.16em] font-medium rounded-sm cursor-pointer"
+                  disabled={savingSettings}
+                  className="min-h-[46px] px-7 bg-[#1B2A41] hover:bg-[#142033] disabled:opacity-60 text-[#F9F8F6] text-xs uppercase tracking-[0.16em] font-medium rounded-sm cursor-pointer"
                 >
-                  Guardar configuración
+                  {savingSettings ? "Guardando..." : "Guardar configuración"}
                 </button>
               </div>
             </form>
@@ -806,9 +897,11 @@ export function AdminDashboard() {
 function ServiceEditorCard({
   service,
   onSave,
+  onError,
 }: {
   service: ServiceItem;
   onSave: (service: ServiceItem) => Promise<void>;
+  onError: (msg: string) => void;
 }) {
   const [title, setTitle] = useState(service.title);
   const [subtitle, setSubtitle] = useState(service.subtitle);
@@ -818,6 +911,22 @@ function ServiceEditorCard({
     service.highlights.join("\n")
   );
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await dataService.uploadImage(file);
+      setImage(url);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "No se pudo subir la imagen.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -846,21 +955,32 @@ function ServiceEditorCard({
     >
       <div className="lg:col-span-4 space-y-3">
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#E2DDD5]">
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src={image}
             alt={title}
-            fill
-            sizes="400px"
-            className="object-cover"
+            className="w-full h-full object-cover"
           />
         </div>
-        <input
-          type="text"
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
-          placeholder="URL de imagen"
-          className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
-        />
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={image}
+            onChange={(e) => setImage(e.target.value)}
+            placeholder="URL de imagen"
+            className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
+          />
+          <label className="min-h-[44px] px-3 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+            <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
+            {uploading ? "..." : "Subir"}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleUpload}
+              className="hidden"
+            />
+          </label>
+        </div>
       </div>
 
       <div className="lg:col-span-8 space-y-4">

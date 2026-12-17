@@ -11,6 +11,7 @@ const STORAGE_KEY = "hotel_3_reyes_data_v2";
 export const HOTEL_DATA_EVENT = "hotel-3-reyes-data-updated";
 
 let detectedMode: "neon" | "local" = "local";
+let modeChecked = false;
 
 function emitDataUpdated() {
   if (typeof window !== "undefined") {
@@ -32,8 +33,12 @@ function readLocalData(): HotelData {
     return {
       settings: { ...SEED_HOTEL_DATA.settings, ...(parsed.settings ?? {}) },
       rooms: Array.isArray(parsed.rooms) ? parsed.rooms : SEED_HOTEL_DATA.rooms,
-      services: Array.isArray(parsed.services) ? parsed.services : SEED_HOTEL_DATA.services,
-      gallery: Array.isArray(parsed.gallery) ? parsed.gallery : SEED_HOTEL_DATA.gallery,
+      services: Array.isArray(parsed.services)
+        ? parsed.services
+        : SEED_HOTEL_DATA.services,
+      gallery: Array.isArray(parsed.gallery)
+        ? parsed.gallery
+        : SEED_HOTEL_DATA.gallery,
     };
   } catch {
     return structuredClone(SEED_HOTEL_DATA);
@@ -49,6 +54,7 @@ function writeLocalData(data: HotelData): void {
 async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     ...init,
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       ...(init?.headers ?? {}),
@@ -59,6 +65,12 @@ async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
     throw new Error(err.error || `Error ${res.status}`);
   }
   return (await res.json()) as T;
+}
+
+async function ensureMode(): Promise<"neon" | "local"> {
+  if (modeChecked) return detectedMode;
+  await dataService.getHotelData();
+  return detectedMode;
 }
 
 export const dataService = {
@@ -79,6 +91,7 @@ export const dataService = {
           data: HotelData;
         };
         detectedMode = payload.mode;
+        modeChecked = true;
         if (payload.mode === "neon") {
           return payload.data;
         }
@@ -96,7 +109,8 @@ export const dataService = {
   },
 
   async saveSettings(settings: HotelSettings): Promise<HotelSettings> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest("/api/admin/settings", {
         method: "PUT",
         body: JSON.stringify(settings),
@@ -111,7 +125,8 @@ export const dataService = {
   },
 
   async upsertRoom(room: Room): Promise<Room> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest("/api/admin/rooms", {
         method: "POST",
         body: JSON.stringify(room),
@@ -134,7 +149,8 @@ export const dataService = {
   },
 
   async deleteRoom(id: string): Promise<void> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest(`/api/admin/rooms?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
@@ -150,7 +166,8 @@ export const dataService = {
   },
 
   async upsertService(service: ServiceItem): Promise<ServiceItem> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest("/api/admin/services", {
         method: "POST",
         body: JSON.stringify(service),
@@ -173,7 +190,8 @@ export const dataService = {
   },
 
   async deleteService(id: string): Promise<void> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest(`/api/admin/services?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
@@ -189,7 +207,8 @@ export const dataService = {
   },
 
   async upsertGalleryPhoto(photo: GalleryPhoto): Promise<GalleryPhoto> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest("/api/admin/gallery", {
         method: "POST",
         body: JSON.stringify(photo),
@@ -212,7 +231,8 @@ export const dataService = {
   },
 
   async deleteGalleryPhoto(id: string): Promise<void> {
-    if (detectedMode === "neon") {
+    const mode = await ensureMode();
+    if (mode === "neon") {
       await apiRequest(`/api/admin/gallery?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
@@ -228,10 +248,39 @@ export const dataService = {
   },
 
   async uploadImage(file: File): Promise<string> {
+    // Resize/compress image in browser so large camera photos save fast & reliably in Postgres
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
       reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+      reader.onload = () => {
+        const rawDataUrl = String(reader.result);
+        const img = new window.Image();
+        img.onerror = () => resolve(rawDataUrl);
+        img.onload = () => {
+          const maxDim = 1400;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            resolve(rawDataUrl);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", 0.84));
+        };
+        img.src = rawDataUrl;
+      };
       reader.readAsDataURL(file);
     });
   },
