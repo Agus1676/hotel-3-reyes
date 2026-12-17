@@ -40,7 +40,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
   return (
     <section className="relative bg-[#F6F4F0] pb-16 sm:pb-20">
       <div className="relative min-h-[90svh] w-full flex flex-col justify-end overflow-hidden bg-[#222426]">
-        {/* Full-Width Panoramic Diptych: 2 real 1024x768 photos side-by-side at native 1:1 sharpness */}
+        {/* Full-Width Panoramic Diptych with soft feathered center blend */}
         <motion.div
           initial={{ opacity: 0.85, scale: 1.02 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -59,7 +59,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
             />
           </div>
 
-          <div className="relative hidden md:block h-full w-full overflow-hidden border-l border-white/20">
+          <div className="relative hidden md:block h-full w-full overflow-hidden">
             <Image
               src="/images/hall/hall-estar.jpg"
               alt={`${settings.hotelName} - Hall de estar`}
@@ -71,7 +71,11 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
             />
           </div>
 
-          {/* Subtle top & bottom edge vignettes only (middle stays 100% bright & crisp) */}
+          {/* Soft feathered center blend + subtle blur seam between both photos */}
+          <div className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-36 lg:w-52 bg-gradient-to-r from-transparent via-[#1A1B1D]/70 to-transparent backdrop-blur-[2px]" />
+          <div className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-[#B06E3B]/45 to-transparent" />
+
+          {/* Subtle top & bottom edge vignettes only (middle stays bright & crisp) */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#1A1B1D]/65 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#1A1B1D]/92 via-[#1A1B1D]/55 to-transparent" />
         </motion.div>
