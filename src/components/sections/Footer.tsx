@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/format";
 import type { HotelSettings } from "@/types/hotel";
 
@@ -26,104 +25,59 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <>
-      <footer className="bg-[#222426] text-white border-t border-white/10 pb-20 md:pb-8 pt-12">
+      <footer className="bg-[#222426] text-white border-t border-white/10 pt-7 pb-20 md:pb-6">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-start">
-            {/* Brand + Address */}
-            <div className="md:col-span-5 space-y-3">
-              <p className="font-serif text-2xl tracking-[0.2em] uppercase text-white">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-5 border-b border-white/10">
+            <div>
+              <p className="font-serif text-lg sm:text-xl tracking-[0.18em] uppercase">
                 {settings.hotelName}
               </p>
-              <p className="text-xs text-white/70 max-w-sm leading-relaxed">
-                {settings.tagline}
+              <p className="mt-1 text-xs text-white/70">
+                {settings.address} · {settings.city} · In {settings.checkInTime} / Out{" "}
+                {settings.checkOutTime}
               </p>
-              <div className="pt-1 flex flex-col gap-1.5 text-xs text-white/75">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" />
-                  {settings.address} · {settings.city}, {settings.country}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-[#B06E3B]" />
-                  Check-in {settings.checkInTime} · Check-out{" "}
-                  {settings.checkOutTime}
-                </span>
-              </div>
             </div>
 
-            {/* Navigation */}
-            <div className="md:col-span-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#B06E3B] font-semibold mb-3">
-                Navegación
-              </p>
-              <nav className="grid grid-cols-2 md:grid-cols-1 gap-y-2 gap-x-4 text-xs uppercase tracking-[0.14em] text-white/80">
-                <Link
-                  href="/#experiencia"
-                  className="hover:text-white transition-colors"
-                >
-                  Experiencia
-                </Link>
-                <Link
-                  href="/#habitaciones"
-                  className="hover:text-white transition-colors"
-                >
-                  Habitaciones
-                </Link>
-                <Link
-                  href="/#galeria"
-                  className="hover:text-white transition-colors"
-                >
-                  Galería
-                </Link>
-                <Link
-                  href="/#ubicacion"
-                  className="hover:text-white transition-colors"
-                >
-                  Ubicación
-                </Link>
-                <Link
-                  href="/admin"
-                  className="hover:text-white transition-colors text-white/55"
-                >
-                  Panel Admin
-                </Link>
-              </nav>
-            </div>
+            <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.14em] text-white/80">
+              <Link href="/#experiencia" className="hover:text-white transition-colors">
+                Experiencia
+              </Link>
+              <Link href="/#habitaciones" className="hover:text-white transition-colors">
+                Habitaciones
+              </Link>
+              <Link href="/#galeria" className="hover:text-white transition-colors">
+                Galería
+              </Link>
+              <Link href="/#ubicacion" className="hover:text-white transition-colors">
+                Ubicación
+              </Link>
+              <Link href="/admin" className="hover:text-white transition-colors text-white/55">
+                Admin
+              </Link>
+            </nav>
 
-            {/* Direct Contact */}
-            <div className="md:col-span-4 md:text-right flex flex-col md:items-end gap-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#B06E3B] font-semibold">
-                Reservas Directas
-              </p>
+            <div className="flex flex-wrap items-center gap-3 text-xs">
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-white transition-colors"
+                className="text-white/85 hover:text-white transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#B06E3B]" />
                 {settings.phone}
-              </a>
-              <a
-                href={`mailto:${settings.email}`}
-                className="inline-flex items-center gap-2 text-xs text-white/75 hover:text-white transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#B06E3B]" />
-                {settings.email}
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 min-h-[42px] px-5 bg-[#B06E3B] hover:bg-[#965B2E] text-white text-xs uppercase tracking-[0.14em] rounded-full inline-flex items-center justify-center gap-2 font-medium transition-colors"
+                className="min-h-[38px] px-4 bg-[#B06E3B] hover:bg-[#965B2E] text-white text-[11px] uppercase tracking-[0.14em] rounded-full inline-flex items-center gap-1.5 font-medium transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                Consultar por WhatsApp
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+                WhatsApp
               </a>
             </div>
           </div>
 
-          {/* Bottom Bar + Signature */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/60">
             <p>
-              © {year} {settings.hotelName} · Necochea, Buenos Aires.
+              © {year} {settings.hotelName} · {settings.email}
             </p>
             <p>
               Desarrollado por{" "}

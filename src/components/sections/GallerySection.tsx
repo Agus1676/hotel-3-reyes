@@ -10,7 +10,7 @@ interface GallerySectionProps {
   photos: GalleryPhoto[];
 }
 
-const FILTER_CATEGORIES = ["Todo", "Habitaciones", "Desayuno", "Espacios"];
+const FILTER_CATEGORIES = ["Todo", "Habitaciones", "Espacios"];
 
 export function GallerySection({ photos }: GallerySectionProps) {
   const [selectedCategory, setSelectedCategory] = useState("Todo");

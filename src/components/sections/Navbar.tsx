@@ -46,7 +46,14 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
         <Link
           href="/"
-          className="font-serif text-lg sm:text-2xl tracking-[0.18em] font-medium uppercase min-h-[44px] flex items-center shrink-0"
+          onClick={(e) => {
+            setMobileOpen(false);
+            if (window.location.pathname === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="font-serif text-base sm:text-2xl tracking-[0.16em] sm:tracking-[0.18em] font-medium uppercase min-h-[44px] flex items-center shrink-0"
         >
           {settings.hotelName}
         </Link>
