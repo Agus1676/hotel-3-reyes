@@ -5,31 +5,56 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BENTO_CAROUSEL_SLIDES, BENTO_EXPERIENCE } from "@/data/hotelData";
+import type { BentoSlide, ServiceItem } from "@/types/hotel";
 
-export function ExperienceBentoSection() {
+interface ExperienceBentoSectionProps {
+  services?: ServiceItem[];
+  slides?: BentoSlide[];
+}
+
+export function ExperienceBentoSection({
+  services,
+  slides,
+}: ExperienceBentoSectionProps) {
+  const carouselSlides =
+    slides && slides.length > 0 ? slides : BENTO_CAROUSEL_SLIDES;
   const [slideIndex, setSlideIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const safeIndex = slideIndex < carouselSlides.length ? slideIndex : 0;
+
   useEffect(() => {
-    if (paused) return;
+    if (paused || carouselSlides.length <= 1) return;
     const timer = setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % BENTO_CAROUSEL_SLIDES.length);
+      setSlideIndex((prev) => (prev + 1) % carouselSlides.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, carouselSlides.length]);
 
-  const activeSlide = BENTO_CAROUSEL_SLIDES[slideIndex] ?? BENTO_CAROUSEL_SLIDES[0];
+  const activeSlide = carouselSlides[safeIndex] ?? carouselSlides[0];
 
   const handlePrev = () => {
     setSlideIndex(
-      (prev) =>
-        (prev - 1 + BENTO_CAROUSEL_SLIDES.length) % BENTO_CAROUSEL_SLIDES.length
+      (prev) => (prev - 1 + carouselSlides.length) % carouselSlides.length
     );
   };
 
   const handleNext = () => {
-    setSlideIndex((prev) => (prev + 1) % BENTO_CAROUSEL_SLIDES.length);
+    setSlideIndex((prev) => (prev + 1) % carouselSlides.length);
   };
+
+  // Sync Bento cards with live Neon Postgres services when available
+  const bentoCards = BENTO_EXPERIENCE.map((fallback, idx) => {
+    const matchByOrder = services?.[idx];
+    if (!matchByOrder) return fallback;
+    return {
+      ...fallback,
+      tag: matchByOrder.subtitle || fallback.tag,
+      title: matchByOrder.title || fallback.title,
+      description: matchByOrder.description || fallback.description,
+      image: matchByOrder.image || fallback.image,
+    };
+  });
 
   return (
     <section id="experiencia" className="py-16 sm:py-24 bg-[#F6F4F0]">
@@ -133,14 +158,14 @@ export function ExperienceBentoSection() {
               </AnimatePresence>
 
               <div className="mt-5 flex items-center gap-2">
-                {BENTO_CAROUSEL_SLIDES.map((s, idx) => (
+                {carouselSlides.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => setSlideIndex(idx)}
                     aria-label={s.title}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === slideIndex
+                      idx === safeIndex
                         ? "w-8 bg-[#B06E3B]"
                         : "w-2 bg-white/35 hover:bg-white/60"
                     }`}
@@ -150,8 +175,8 @@ export function ExperienceBentoSection() {
             </div>
           </motion.article>
 
-          {/* Remaining 3 Static Bento Cards */}
-          {BENTO_EXPERIENCE.map((item, idx) => (
+          {/* Remaining 3 Bento Cards synced with Neon Postgres */}
+          {bentoCards.map((item, idx) => (
             <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 20 }}

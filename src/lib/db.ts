@@ -96,6 +96,17 @@ export async function ensureSchemaAndSeed(): Promise<void> {
       )
     `;
 
+    await sql`
+      create table if not exists bento_slides (
+        id text primary key,
+        tag text not null,
+        title text not null,
+        description text not null,
+        image text not null,
+        sort_order integer not null default 0
+      )
+    `;
+
     // Seed settings if empty
     const settingsCount = await sql`select count(*)::int as count from hotel_settings`;
     if (Number(settingsCount[0]?.count ?? 0) === 0) {
@@ -158,6 +169,18 @@ export async function ensureSchemaAndSeed(): Promise<void> {
         await sql`
           insert into gallery_photos (id, url, caption, category, aspect, sort_order)
           values (${g.id}, ${g.url}, ${g.caption}, ${g.category}, ${g.aspect}, ${g.sortOrder})
+          on conflict (id) do nothing
+        `;
+      }
+    }
+
+    // Seed bento_slides if empty
+    const slidesCount = await sql`select count(*)::int as count from bento_slides`;
+    if (Number(slidesCount[0]?.count ?? 0) === 0) {
+      for (const sl of SEED_HOTEL_DATA.bentoSlides ?? []) {
+        await sql`
+          insert into bento_slides (id, tag, title, description, image, sort_order)
+          values (${sl.id}, ${sl.tag}, ${sl.title}, ${sl.description}, ${sl.image}, ${sl.sortOrder})
           on conflict (id) do nothing
         `;
       }

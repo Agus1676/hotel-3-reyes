@@ -1,5 +1,6 @@
 import { SEED_HOTEL_DATA } from "@/data/hotelData";
 import type {
+  BentoSlide,
   GalleryPhoto,
   HotelData,
   HotelSettings,
@@ -39,6 +40,9 @@ function readLocalData(): HotelData {
       gallery: Array.isArray(parsed.gallery)
         ? parsed.gallery
         : SEED_HOTEL_DATA.gallery,
+      bentoSlides: Array.isArray(parsed.bentoSlides)
+        ? parsed.bentoSlides
+        : SEED_HOTEL_DATA.bentoSlides,
     };
   } catch {
     return structuredClone(SEED_HOTEL_DATA);
@@ -244,6 +248,48 @@ export const dataService = {
     writeLocalData({
       ...current,
       gallery: current.gallery.filter((g) => g.id !== id),
+    });
+  },
+
+  async upsertBentoSlide(slide: BentoSlide): Promise<BentoSlide> {
+    const mode = await ensureMode();
+    if (mode === "neon") {
+      await apiRequest("/api/admin/slides", {
+        method: "POST",
+        body: JSON.stringify(slide),
+      });
+      emitDataUpdated();
+      return slide;
+    }
+
+    const current = readLocalData();
+    const list = current.bentoSlides ?? [];
+    const idx = list.findIndex((s) => s.id === slide.id);
+    const nextSlides = [...list];
+    if (idx >= 0) {
+      nextSlides[idx] = slide;
+    } else {
+      nextSlides.push(slide);
+    }
+    nextSlides.sort((a, b) => a.sortOrder - b.sortOrder);
+    writeLocalData({ ...current, bentoSlides: nextSlides });
+    return slide;
+  },
+
+  async deleteBentoSlide(id: string): Promise<void> {
+    const mode = await ensureMode();
+    if (mode === "neon") {
+      await apiRequest(`/api/admin/slides?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      emitDataUpdated();
+      return;
+    }
+
+    const current = readLocalData();
+    writeLocalData({
+      ...current,
+      bentoSlides: (current.bentoSlides ?? []).filter((s) => s.id !== id),
     });
   },
 

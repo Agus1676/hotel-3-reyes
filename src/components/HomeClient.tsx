@@ -23,7 +23,10 @@ export function HomeClient() {
           settings={data.settings}
           onSearch={(query) => setBookingQuery(query)}
         />
-        <ExperienceBentoSection />
+        <ExperienceBentoSection
+          services={data.services}
+          slides={data.bentoSlides}
+        />
         <RoomsSection
           rooms={data.rooms}
           settings={data.settings}

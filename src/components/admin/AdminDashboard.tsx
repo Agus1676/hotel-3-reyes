@@ -24,6 +24,7 @@ import { useHotelData } from "@/hooks/useHotelData";
 import { dataService } from "@/lib/data-service";
 import { formatCurrency } from "@/lib/format";
 import type {
+  BentoSlide,
   GalleryPhoto,
   HotelSettings,
   Room,
@@ -106,7 +107,7 @@ export function AdminDashboard() {
     }
   };
 
-  // --- Services handlers ---
+  // --- Services & Bento Slides handlers ---
   const handleUpdateService = async (service: ServiceItem) => {
     try {
       await dataService.upsertService(service);
@@ -114,6 +115,40 @@ export function AdminDashboard() {
       notify(`Servicio "${service.title}" actualizado.`);
     } catch (err) {
       notify(err instanceof Error ? err.message : "Error al guardar servicio.", "err");
+    }
+  };
+
+  const handleSaveSlide = async (slide: BentoSlide) => {
+    try {
+      await dataService.upsertBentoSlide(slide);
+      await refresh();
+      notify(`Slide "${slide.title}" guardado en ${mode === "neon" ? "Neon Postgres" : "Local"}.`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al guardar slide.", "err");
+    }
+  };
+
+  const handleAddSlide = async () => {
+    const slides = data.bentoSlides ?? [];
+    const newSlide: BentoSlide = {
+      id: `slide-${Date.now()}`,
+      tag: "Destacado",
+      title: "Nuevo espacio o servicio",
+      description: "Descripción breve para el carrusel principal.",
+      image: "/images/hall/hall-recepcion.jpg",
+      sortOrder: slides.length + 1,
+    };
+    await handleSaveSlide(newSlide);
+  };
+
+  const handleDeleteSlide = async (slide: BentoSlide) => {
+    if (!window.confirm(`¿Eliminar "${slide.title}" del carrusel?`)) return;
+    try {
+      await dataService.deleteBentoSlide(slide.id);
+      await refresh();
+      notify(`Slide "${slide.title}" eliminado.`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Error al eliminar slide.", "err");
     }
   };
 
@@ -259,7 +294,7 @@ export function AdminDashboard() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex overflow-x-auto gap-2 border-t border-[#E2DDD5]">
           {[
             { id: "rooms" as const, label: "Habitaciones", icon: BedDouble },
-            { id: "services" as const, label: "Servicios", icon: Sparkles },
+            { id: "services" as const, label: "Experiencia y Servicios", icon: Sparkles },
             { id: "gallery" as const, label: "Galería", icon: ImageIcon },
             { id: "settings" as const, label: "Configuración", icon: Settings },
           ].map((tab) => {
@@ -408,27 +443,67 @@ export function AdminDashboard() {
           </div>
         )}
 
-        {/* TAB 2: SERVICIOS */}
+        {/* TAB 2: EXPERIENCIA Y SERVICIOS */}
         {activeTab === "services" && (
-          <div>
-            <div className="pb-6 border-b border-[#E2DDD5]">
-              <h1 className="font-serif text-3xl text-[#1A1918]">
-                Servicios y Experiencia
-              </h1>
-              <p className="text-sm text-[#5C5852] mt-1">
-                Editá los textos y subí imágenes para cada servicio.
-              </p>
+          <div className="space-y-12">
+            {/* Sub-section A: Carrusel Principal (Balneario, Peatonal, Piscina) */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2DDD5]">
+                <div>
+                  <h1 className="font-serif text-3xl text-[#1A1918]">
+                    Carrusel de Experiencia
+                  </h1>
+                  <p className="text-sm text-[#5C5852] mt-1">
+                    Editá títulos, etiquetas, textos y subí fotos desde tu PC
+                    para el carrusel principal (Balneario, Peatonal, Piscina).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleAddSlide}
+                  className="min-h-[44px] px-5 bg-[#1B2A41] hover:bg-[#142033] text-[#F9F8F6] text-xs uppercase tracking-[0.15em] rounded-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" strokeWidth={1.5} />
+                  Agregar slide
+                </button>
+              </div>
+
+              <div className="mt-6 space-y-6">
+                {(data.bentoSlides ?? []).map((slide) => (
+                  <BentoSlideEditorCard
+                    key={slide.id}
+                    slide={slide}
+                    canDelete={(data.bentoSlides ?? []).length > 1}
+                    onSave={handleSaveSlide}
+                    onDelete={handleDeleteSlide}
+                    onError={(msg) => notify(msg, "err")}
+                  />
+                ))}
+              </div>
             </div>
 
-            <div className="mt-8 space-y-6">
-              {data.services.map((service) => (
-                <ServiceEditorCard
-                  key={service.id}
-                  service={service}
-                  onSave={handleUpdateService}
-                  onError={(msg) => notify(msg, "err")}
-                />
-              ))}
+            {/* Sub-section B: Tarjetas fijas de Servicios */}
+            <div>
+              <div className="pb-6 border-b border-[#E2DDD5]">
+                <h2 className="font-serif text-3xl text-[#1A1918]">
+                  Tarjetas de Servicios
+                </h2>
+                <p className="text-sm text-[#5C5852] mt-1">
+                  Editá los textos y subí imágenes para Desayuno, Recepción y
+                  Cocheras / Wi-Fi.
+                </p>
+              </div>
+
+              <div className="mt-6 space-y-6">
+                {data.services.map((service) => (
+                  <ServiceEditorCard
+                    key={service.id}
+                    service={service}
+                    onSave={handleUpdateService}
+                    onError={(msg) => notify(msg, "err")}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         )}
@@ -891,6 +966,157 @@ export function AdminDashboard() {
         />
       )}
     </div>
+  );
+}
+
+function BentoSlideEditorCard({
+  slide,
+  canDelete,
+  onSave,
+  onDelete,
+  onError,
+}: {
+  slide: BentoSlide;
+  canDelete: boolean;
+  onSave: (slide: BentoSlide) => Promise<void>;
+  onDelete: (slide: BentoSlide) => Promise<void>;
+  onError: (msg: string) => void;
+}) {
+  const [tag, setTag] = useState(slide.tag);
+  const [title, setTitle] = useState(slide.title);
+  const [description, setDescription] = useState(slide.description);
+  const [image, setImage] = useState(slide.image);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await dataService.uploadImage(file);
+      setImage(url);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "No se pudo subir la imagen.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      await onSave({
+        ...slide,
+        tag: tag.trim(),
+        title: title.trim(),
+        description: description.trim(),
+        image: image.trim(),
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="bg-[#EFECE6] border border-[#E2DDD5] rounded-sm p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6"
+    >
+      <div className="lg:col-span-4 space-y-3">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#E2DDD5]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={image}
+            onChange={(e) => setImage(e.target.value)}
+            placeholder="URL de imagen"
+            className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
+          />
+          <label className="min-h-[44px] px-3 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+            <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
+            {uploading ? "..." : "Subir"}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleUpload}
+              className="hidden"
+            />
+          </label>
+        </div>
+      </div>
+
+      <div className="lg:col-span-8 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1">
+              Etiqueta superior
+            </label>
+            <input
+              type="text"
+              required
+              value={tag}
+              onChange={(e) => setTag(e.target.value)}
+              className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1">
+              Título del slide
+            </label>
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1">
+            Descripción
+          </label>
+          <textarea
+            rows={2}
+            required
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="w-full p-3 bg-white border border-[#E2DDD5] rounded-sm text-sm"
+          />
+        </div>
+
+        <div className="flex justify-end gap-2">
+          {canDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(slide)}
+              className="min-h-[44px] px-4 border border-[#D8D1C6] bg-white hover:border-[#991B1B] text-[#991B1B] text-xs uppercase tracking-[0.14em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+              Eliminar
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={saving}
+            className="min-h-[44px] px-5 bg-[#1B2A41] hover:bg-[#142033] text-[#F9F8F6] text-xs uppercase tracking-[0.14em] rounded-sm cursor-pointer"
+          >
+            {saving ? "Guardando..." : "Guardar slide"}
+          </button>
+        </div>
+      </div>
+    </form>
   );
 }
 

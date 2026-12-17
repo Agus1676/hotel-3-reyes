@@ -65,11 +65,21 @@ export interface HotelSettings {
   showRatesPublicly: boolean;
 }
 
+export interface BentoSlide {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  image: string;
+  sortOrder: number;
+}
+
 export interface HotelData {
   settings: HotelSettings;
   rooms: Room[];
   services: ServiceItem[];
   gallery: GalleryPhoto[];
+  bentoSlides?: BentoSlide[];
 }
 
 export interface BookingQuery {

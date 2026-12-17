@@ -1,4 +1,5 @@
 import type {
+  BentoSlide,
   GalleryPhoto,
   HotelData,
   HotelSettings,
@@ -118,7 +119,7 @@ export const NECOCHEA_DISTANCES: NecocheaDistance[] = [
   },
 ];
 
-export const BENTO_CAROUSEL_SLIDES = [
+export const BENTO_CAROUSEL_SLIDES: BentoSlide[] = [
   {
     id: "bento-slide-balneario",
     tag: "Playa de Necochea",
@@ -126,6 +127,7 @@ export const BENTO_CAROUSEL_SLIDES = [
     description:
       "Acceso preferencial a nuestro balneario privado a 250 mts del hotel, con carpas, sombrillas y reposeras frente al mar.",
     image: HOTEL_IMAGES.experience.balneario,
+    sortOrder: 1,
   },
   {
     id: "bento-slide-peatonal",
@@ -134,6 +136,7 @@ export const BENTO_CAROUSEL_SLIDES = [
     description:
       "Ubicación privilegiada en Calle 4 Bis N° 4123: salís caminando a la peatonal y estás a solo 250 metros de la costa.",
     image: HOTEL_IMAGES.experience.peatonal,
+    sortOrder: 2,
   },
   {
     id: "bento-slide-piscina",
@@ -142,6 +145,7 @@ export const BENTO_CAROUSEL_SLIDES = [
     description:
       "Piscina y solárium con reposeras para relajarse después de la playa en un entorno tranquilo y cuidado.",
     image: HOTEL_IMAGES.experience.piscina,
+    sortOrder: 3,
   },
 ];
 
@@ -551,4 +555,5 @@ export const SEED_HOTEL_DATA: HotelData = {
   rooms: SEED_ROOMS,
   services: SEED_SERVICES,
   gallery: SEED_GALLERY,
+  bentoSlides: BENTO_CAROUSEL_SLIDES,
 };

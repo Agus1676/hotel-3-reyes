@@ -1,6 +1,7 @@
 import { SEED_HOTEL_DATA } from "@/data/hotelData";
 import { ensureSchemaAndSeed, getSql } from "@/lib/db";
 import type {
+  BentoSlide,
   GalleryPhoto,
   HotelData,
   HotelSettings,
@@ -83,16 +84,29 @@ function mapGallery(row: Record<string, unknown>): GalleryPhoto {
   };
 }
 
+function mapSlide(row: Record<string, unknown>): BentoSlide {
+  return {
+    id: String(row.id),
+    tag: String(row.tag ?? ""),
+    title: String(row.title ?? ""),
+    description: String(row.description ?? ""),
+    image: String(row.image ?? ""),
+    sortOrder: Number(row.sort_order ?? 0),
+  };
+}
+
 export async function fetchHotelDataFromNeon(): Promise<HotelData> {
   await ensureSchemaAndSeed();
   const sql = getSql();
 
-  const [settingsRows, roomRows, serviceRows, galleryRows] = await Promise.all([
-    sql`select * from hotel_settings where id = 1`,
-    sql`select * from rooms order by sort_order asc`,
-    sql`select * from services order by sort_order asc`,
-    sql`select * from gallery_photos order by sort_order asc`,
-  ]);
+  const [settingsRows, roomRows, serviceRows, galleryRows, slideRows] =
+    await Promise.all([
+      sql`select * from hotel_settings where id = 1`,
+      sql`select * from rooms order by sort_order asc`,
+      sql`select * from services order by sort_order asc`,
+      sql`select * from gallery_photos order by sort_order asc`,
+      sql`select * from bento_slides order by sort_order asc`,
+    ]);
 
   return {
     settings: settingsRows[0]
@@ -101,6 +115,7 @@ export async function fetchHotelDataFromNeon(): Promise<HotelData> {
     rooms: roomRows.map((r) => mapRoom(r as Record<string, unknown>)),
     services: serviceRows.map((s) => mapService(s as Record<string, unknown>)),
     gallery: galleryRows.map((g) => mapGallery(g as Record<string, unknown>)),
+    bentoSlides: slideRows.map((sl) => mapSlide(sl as Record<string, unknown>)),
   };
 }
 
@@ -230,4 +245,26 @@ export async function deleteGalleryFromNeon(id: string): Promise<void> {
   await ensureSchemaAndSeed();
   const sql = getSql();
   await sql`delete from gallery_photos where id = ${id}`;
+}
+
+export async function upsertSlideToNeon(sl: BentoSlide): Promise<BentoSlide> {
+  await ensureSchemaAndSeed();
+  const sql = getSql();
+  await sql`
+    insert into bento_slides (id, tag, title, description, image, sort_order)
+    values (${sl.id}, ${sl.tag}, ${sl.title}, ${sl.description}, ${sl.image}, ${sl.sortOrder})
+    on conflict (id) do update set
+      tag = excluded.tag,
+      title = excluded.title,
+      description = excluded.description,
+      image = excluded.image,
+      sort_order = excluded.sort_order
+  `;
+  return sl;
+}
+
+export async function deleteSlideFromNeon(id: string): Promise<void> {
+  await ensureSchemaAndSeed();
+  const sql = getSql();
+  await sql`delete from bento_slides where id = ${id}`;
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/format";
 import type { HotelSettings } from "@/types/hotel";
 
@@ -25,60 +26,116 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <>
-      <footer className="bg-[#222426] text-white border-t border-white/10 pb-20 md:pb-8 pt-10">
+      <footer className="bg-[#222426] text-white border-t border-white/10 pb-20 md:pb-8 pt-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <div>
-              <p className="font-serif text-xl tracking-[0.18em] uppercase">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-start">
+            {/* Brand + Address */}
+            <div className="md:col-span-5 space-y-3">
+              <p className="font-serif text-2xl tracking-[0.2em] uppercase text-white">
                 {settings.hotelName}
               </p>
-              <p className="mt-1.5 text-xs text-white/70">
-                {settings.address} · {settings.city}, {settings.country}
+              <p className="text-xs text-white/70 max-w-sm leading-relaxed">
+                {settings.tagline}
               </p>
+              <div className="pt-1 flex flex-col gap-1.5 text-xs text-white/75">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#B06E3B]" />
+                  {settings.address} · {settings.city}, {settings.country}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-[#B06E3B]" />
+                  Check-in {settings.checkInTime} · Check-out{" "}
+                  {settings.checkOutTime}
+                </span>
+              </div>
             </div>
 
-            <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.14em] text-white/80">
-              <Link href="/#experiencia" className="hover:text-white transition-colors">
-                Experiencia
-              </Link>
-              <Link href="/#habitaciones" className="hover:text-white transition-colors">
-                Habitaciones
-              </Link>
-              <Link href="/#galeria" className="hover:text-white transition-colors">
-                Galería
-              </Link>
-              <Link href="/#ubicacion" className="hover:text-white transition-colors">
-                Ubicación
-              </Link>
-              <Link href="/admin" className="hover:text-white transition-colors text-white/55">
-                Admin
-              </Link>
-            </nav>
+            {/* Navigation */}
+            <div className="md:col-span-3">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#B06E3B] font-semibold mb-3">
+                Navegación
+              </p>
+              <nav className="grid grid-cols-2 md:grid-cols-1 gap-y-2 gap-x-4 text-xs uppercase tracking-[0.14em] text-white/80">
+                <Link
+                  href="/#experiencia"
+                  className="hover:text-white transition-colors"
+                >
+                  Experiencia
+                </Link>
+                <Link
+                  href="/#habitaciones"
+                  className="hover:text-white transition-colors"
+                >
+                  Habitaciones
+                </Link>
+                <Link
+                  href="/#galeria"
+                  className="hover:text-white transition-colors"
+                >
+                  Galería
+                </Link>
+                <Link
+                  href="/#ubicacion"
+                  className="hover:text-white transition-colors"
+                >
+                  Ubicación
+                </Link>
+                <Link
+                  href="/admin"
+                  className="hover:text-white transition-colors text-white/55"
+                >
+                  Panel Admin
+                </Link>
+              </nav>
+            </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs">
+            {/* Direct Contact */}
+            <div className="md:col-span-4 md:text-right flex flex-col md:items-end gap-3">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#B06E3B] font-semibold">
+                Reservas Directas
+              </p>
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                className="text-white/85 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-white transition-colors"
               >
+                <Phone className="w-3.5 h-3.5 text-[#B06E3B]" />
                 {settings.phone}
+              </a>
+              <a
+                href={`mailto:${settings.email}`}
+                className="inline-flex items-center gap-2 text-xs text-white/75 hover:text-white transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#B06E3B]" />
+                {settings.email}
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] px-4 bg-[#B06E3B] hover:bg-[#965B2E] text-white rounded-full inline-flex items-center gap-1.5 font-medium transition-colors"
+                className="mt-1 min-h-[42px] px-5 bg-[#B06E3B] hover:bg-[#965B2E] text-white text-xs uppercase tracking-[0.14em] rounded-full inline-flex items-center justify-center gap-2 font-medium transition-colors"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
-                WhatsApp
+                <WhatsAppIcon className="w-4 h-4" />
+                Consultar por WhatsApp
               </a>
             </div>
           </div>
 
-          <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-white/55">
+          {/* Bottom Bar + Signature */}
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
             <p>
               © {year} {settings.hotelName} · Necochea, Buenos Aires.
             </p>
-            <p>{settings.email}</p>
+            <p>
+              Desarrollado por{" "}
+              <a
+                href="https://agustinpollan.vercel.app/#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/90 hover:text-[#B06E3B] underline underline-offset-4 decoration-white/30 hover:decoration-[#B06E3B] font-medium transition-colors"
+              >
+                Agustin Pollan
+              </a>
+            </p>
           </div>
         </div>
       </footer>
