@@ -67,8 +67,10 @@ export const HOTEL_IMAGES = {
       "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=80",
   },
   experience: {
-    desayuno:
-      "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=80",
+    desayuno: "/images/desayuno/desayuno-1.jpg",
+    desayuno2: "/images/desayuno/desayuno-2.jpg",
+    desayuno3: "/images/desayuno/desayuno-3.jpg",
+    desayuno4: "/images/desayuno/desayuno-4.webp",
     desayunoCafe:
       "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80",
     recepcion: "/images/hall/hall-vista.jpg",
@@ -453,6 +455,12 @@ export const SEED_SERVICES: ServiceItem[] = [
     description:
       "Panificados caseros, medialunas de manteca, frutas de estación, yogur natural, huevos y café de especialidad.",
     image: HOTEL_IMAGES.experience.desayuno,
+    images: [
+      HOTEL_IMAGES.experience.desayuno,
+      HOTEL_IMAGES.experience.desayuno2,
+      HOTEL_IMAGES.experience.desayuno3,
+      HOTEL_IMAGES.experience.desayuno4,
+    ],
     highlights: [
       "Incluido en todas las estadías",
       "Opciones sin TACC bajo aviso",
