@@ -193,6 +193,7 @@ export function HeroSection({ settings, onSearch }: HeroSectionProps) {
               <option value={2}>2 huéspedes</option>
               <option value={3}>3 huéspedes</option>
               <option value={4}>4 huéspedes</option>
+              <option value={5}>5 huéspedes</option>
             </select>
           </div>
 
