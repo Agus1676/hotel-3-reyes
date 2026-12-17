@@ -80,9 +80,14 @@ export async function ensureSchemaAndSeed(): Promise<void> {
         subtitle text not null,
         description text not null,
         image text not null,
+        images jsonb not null default '[]'::jsonb,
         highlights jsonb not null default '[]'::jsonb,
         sort_order integer not null default 0
       )
+    `;
+
+    await sql`
+      alter table services add column if not exists images jsonb not null default '[]'::jsonb
     `;
 
     await sql`
@@ -103,8 +108,13 @@ export async function ensureSchemaAndSeed(): Promise<void> {
         title text not null,
         description text not null,
         image text not null,
+        images jsonb not null default '[]'::jsonb,
         sort_order integer not null default 0
       )
+    `;
+
+    await sql`
+      alter table bento_slides add column if not exists images jsonb not null default '[]'::jsonb
     `;
 
     // Seed settings if empty

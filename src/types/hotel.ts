@@ -32,6 +32,7 @@ export interface ServiceItem {
   subtitle: string;
   description: string;
   image: string;
+  images?: string[];
   highlights: string[];
   sortOrder: number;
 }
@@ -71,6 +72,7 @@ export interface BentoSlide {
   title: string;
   description: string;
   image: string;
+  images?: string[];
   sortOrder: number;
 }
 

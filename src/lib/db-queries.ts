@@ -58,12 +58,16 @@ function mapRoom(row: Record<string, unknown>): Room {
 }
 
 function mapService(row: Record<string, unknown>): ServiceItem {
+  const image = String(row.image ?? "");
+  const rawImages = Array.isArray(row.images) ? (row.images as string[]) : [];
+  const images = rawImages.length > 0 ? rawImages : image ? [image] : [];
   return {
     id: String(row.id),
     title: String(row.title),
     subtitle: String(row.subtitle ?? ""),
     description: String(row.description ?? ""),
-    image: String(row.image ?? ""),
+    image: images[0] ?? image,
+    images,
     highlights: Array.isArray(row.highlights) ? (row.highlights as string[]) : [],
     sortOrder: Number(row.sort_order ?? 0),
   };
@@ -85,12 +89,16 @@ function mapGallery(row: Record<string, unknown>): GalleryPhoto {
 }
 
 function mapSlide(row: Record<string, unknown>): BentoSlide {
+  const image = String(row.image ?? "");
+  const rawImages = Array.isArray(row.images) ? (row.images as string[]) : [];
+  const images = rawImages.length > 0 ? rawImages : image ? [image] : [];
   return {
     id: String(row.id),
     tag: String(row.tag ?? ""),
     title: String(row.title ?? ""),
     description: String(row.description ?? ""),
-    image: String(row.image ?? ""),
+    image: images[0] ?? image,
+    images,
     sortOrder: Number(row.sort_order ?? 0),
   };
 }
@@ -202,21 +210,29 @@ export async function deleteRoomFromNeon(id: string): Promise<void> {
 export async function upsertServiceToNeon(srv: ServiceItem): Promise<ServiceItem> {
   await ensureSchemaAndSeed();
   const sql = getSql();
+  const images =
+    srv.images && srv.images.length > 0
+      ? srv.images
+      : srv.image
+      ? [srv.image]
+      : [];
+  const primaryImage = images[0] ?? srv.image;
   await sql`
-    insert into services (id, title, subtitle, description, image, highlights, sort_order)
+    insert into services (id, title, subtitle, description, image, images, highlights, sort_order)
     values (
       ${srv.id}, ${srv.title}, ${srv.subtitle}, ${srv.description},
-      ${srv.image}, ${JSON.stringify(srv.highlights)}::jsonb, ${srv.sortOrder}
+      ${primaryImage}, ${JSON.stringify(images)}::jsonb, ${JSON.stringify(srv.highlights)}::jsonb, ${srv.sortOrder}
     )
     on conflict (id) do update set
       title = excluded.title,
       subtitle = excluded.subtitle,
       description = excluded.description,
       image = excluded.image,
+      images = excluded.images,
       highlights = excluded.highlights,
       sort_order = excluded.sort_order
   `;
-  return srv;
+  return { ...srv, image: primaryImage, images };
 }
 
 export async function deleteServiceFromNeon(id: string): Promise<void> {
@@ -250,17 +266,25 @@ export async function deleteGalleryFromNeon(id: string): Promise<void> {
 export async function upsertSlideToNeon(sl: BentoSlide): Promise<BentoSlide> {
   await ensureSchemaAndSeed();
   const sql = getSql();
+  const images =
+    sl.images && sl.images.length > 0
+      ? sl.images
+      : sl.image
+      ? [sl.image]
+      : [];
+  const primaryImage = images[0] ?? sl.image;
   await sql`
-    insert into bento_slides (id, tag, title, description, image, sort_order)
-    values (${sl.id}, ${sl.tag}, ${sl.title}, ${sl.description}, ${sl.image}, ${sl.sortOrder})
+    insert into bento_slides (id, tag, title, description, image, images, sort_order)
+    values (${sl.id}, ${sl.tag}, ${sl.title}, ${sl.description}, ${primaryImage}, ${JSON.stringify(images)}::jsonb, ${sl.sortOrder})
     on conflict (id) do update set
       tag = excluded.tag,
       title = excluded.title,
       description = excluded.description,
       image = excluded.image,
+      images = excluded.images,
       sort_order = excluded.sort_order
   `;
-  return sl;
+  return { ...sl, image: primaryImage, images };
 }
 
 export async function deleteSlideFromNeon(id: string): Promise<void> {

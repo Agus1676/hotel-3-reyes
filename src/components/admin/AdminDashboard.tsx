@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  ArrowDown,
+  ArrowUp,
   BedDouble,
   Check,
   Database,
@@ -969,6 +971,141 @@ export function AdminDashboard() {
   );
 }
 
+function MultiImageEditor({
+  images,
+  onChange,
+  onError,
+}: {
+  images: string[];
+  onChange: (next: string[]) => void;
+  onError: (msg: string) => void;
+}) {
+  const [urlInput, setUrlInput] = useState("");
+  const [uploading, setUploading] = useState(false);
+
+  const move = (idx: number, dir: -1 | 1) => {
+    const target = idx + dir;
+    if (target < 0 || target >= images.length) return;
+    const next = [...images];
+    const [moved] = next.splice(idx, 1);
+    next.splice(target, 0, moved);
+    onChange(next);
+  };
+
+  const remove = (idx: number) => {
+    if (images.length <= 1) return;
+    onChange(images.filter((_, i) => i !== idx));
+  };
+
+  const addUrl = () => {
+    const trimmed = urlInput.trim();
+    if (!trimmed) return;
+    onChange(images.includes(trimmed) ? images : [...images, trimmed]);
+    setUrlInput("");
+  };
+
+  const handleFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+    setUploading(true);
+    try {
+      const uploaded = await Promise.all(
+        files.map((f) => dataService.uploadImage(f))
+      );
+      onChange([...images, ...uploaded]);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "No se pudo subir la imagen.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  };
+
+  return (
+    <div className="space-y-2.5">
+      <div className="space-y-2">
+        {images.map((src, idx) => (
+          <div
+            key={`${src.slice(0, 32)}-${idx}`}
+            className="bg-white border border-[#E2DDD5] rounded-sm p-2 flex items-center gap-2.5"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt={`Foto ${idx + 1}`}
+              className="w-16 h-11 object-cover rounded-sm bg-[#EFECE6] shrink-0"
+            />
+            <div className="flex-1 min-w-0">
+              <span className="text-[10px] uppercase tracking-[0.14em] text-[#8C6D46] font-medium">
+                {idx === 0 ? "#1 Principal" : `#${idx + 1}`}
+              </span>
+              <p className="text-[11px] text-[#5C5852] truncate">{src}</p>
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => move(idx, -1)}
+                disabled={idx === 0}
+                aria-label="Subir foto"
+                className="w-7 h-7 border border-[#E2DDD5] hover:border-[#1A1918] disabled:opacity-30 rounded-sm inline-flex items-center justify-center cursor-pointer"
+              >
+                <ArrowUp className="w-3 h-3" />
+              </button>
+              <button
+                type="button"
+                onClick={() => move(idx, 1)}
+                disabled={idx === images.length - 1}
+                aria-label="Bajar foto"
+                className="w-7 h-7 border border-[#E2DDD5] hover:border-[#1A1918] disabled:opacity-30 rounded-sm inline-flex items-center justify-center cursor-pointer"
+              >
+                <ArrowDown className="w-3 h-3" />
+              </button>
+              <button
+                type="button"
+                onClick={() => remove(idx)}
+                disabled={images.length <= 1}
+                aria-label="Quitar foto"
+                className="w-7 h-7 border border-[#E2DDD5] hover:border-[#991B1B] text-[#991B1B] disabled:opacity-30 rounded-sm inline-flex items-center justify-center cursor-pointer"
+              >
+                <Trash2 className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex gap-1.5">
+        <input
+          type="text"
+          value={urlInput}
+          onChange={(e) => setUrlInput(e.target.value)}
+          placeholder="Pegar URL..."
+          className="flex-1 min-w-0 min-h-[38px] px-2.5 bg-white border border-[#E2DDD5] rounded-sm text-xs"
+        />
+        <button
+          type="button"
+          onClick={addUrl}
+          className="min-h-[38px] px-2.5 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-[11px] uppercase rounded-sm inline-flex items-center gap-1 cursor-pointer shrink-0"
+        >
+          <Plus className="w-3 h-3" />
+          URL
+        </button>
+        <label className="min-h-[38px] px-3 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-[11px] uppercase rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+          <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
+          {uploading ? "..." : "Subir"}
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handleFiles}
+            className="hidden"
+          />
+        </label>
+      </div>
+    </div>
+  );
+}
+
 function BentoSlideEditorCard({
   slide,
   canDelete,
@@ -985,24 +1122,14 @@ function BentoSlideEditorCard({
   const [tag, setTag] = useState(slide.tag);
   const [title, setTitle] = useState(slide.title);
   const [description, setDescription] = useState(slide.description);
-  const [image, setImage] = useState(slide.image);
+  const [images, setImages] = useState<string[]>(() =>
+    slide.images && slide.images.length > 0
+      ? slide.images
+      : slide.image
+      ? [slide.image]
+      : []
+  );
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-
-  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    try {
-      const url = await dataService.uploadImage(file);
-      setImage(url);
-    } catch (err) {
-      onError(err instanceof Error ? err.message : "No se pudo subir la imagen.");
-    } finally {
-      setUploading(false);
-      e.target.value = "";
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1013,7 +1140,8 @@ function BentoSlideEditorCard({
         tag: tag.trim(),
         title: title.trim(),
         description: description.trim(),
-        image: image.trim(),
+        image: images[0] ?? slide.image,
+        images,
       });
     } finally {
       setSaving(false);
@@ -1025,37 +1153,18 @@ function BentoSlideEditorCard({
       onSubmit={handleSubmit}
       className="bg-[#EFECE6] border border-[#E2DDD5] rounded-sm p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6"
     >
-      <div className="lg:col-span-4 space-y-3">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#E2DDD5]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={image}
-            onChange={(e) => setImage(e.target.value)}
-            placeholder="URL de imagen"
-            className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
-          />
-          <label className="min-h-[44px] px-3 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
-            <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
-            {uploading ? "..." : "Subir"}
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleUpload}
-              className="hidden"
-            />
-          </label>
-        </div>
+      <div className="lg:col-span-5">
+        <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-2">
+          Fotos del slide ({images.length})
+        </label>
+        <MultiImageEditor
+          images={images}
+          onChange={setImages}
+          onError={onError}
+        />
       </div>
 
-      <div className="lg:col-span-8 space-y-4">
+      <div className="lg:col-span-7 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1">
@@ -1132,27 +1241,17 @@ function ServiceEditorCard({
   const [title, setTitle] = useState(service.title);
   const [subtitle, setSubtitle] = useState(service.subtitle);
   const [description, setDescription] = useState(service.description);
-  const [image, setImage] = useState(service.image);
+  const [images, setImages] = useState<string[]>(() =>
+    service.images && service.images.length > 0
+      ? service.images
+      : service.image
+      ? [service.image]
+      : []
+  );
   const [highlightsText, setHighlightsText] = useState(
     service.highlights.join("\n")
   );
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-
-  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    try {
-      const url = await dataService.uploadImage(file);
-      setImage(url);
-    } catch (err) {
-      onError(err instanceof Error ? err.message : "No se pudo subir la imagen.");
-    } finally {
-      setUploading(false);
-      e.target.value = "";
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1163,7 +1262,8 @@ function ServiceEditorCard({
         title: title.trim(),
         subtitle: subtitle.trim(),
         description: description.trim(),
-        image: image.trim(),
+        image: images[0] ?? service.image,
+        images,
         highlights: highlightsText
           .split("\n")
           .map((s) => s.trim())
@@ -1179,37 +1279,18 @@ function ServiceEditorCard({
       onSubmit={handleSubmit}
       className="bg-[#EFECE6] border border-[#E2DDD5] rounded-sm p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6"
     >
-      <div className="lg:col-span-4 space-y-3">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#E2DDD5]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={image}
-            onChange={(e) => setImage(e.target.value)}
-            placeholder="URL de imagen"
-            className="flex-1 min-h-[44px] px-3 bg-white border border-[#E2DDD5] rounded-sm text-xs"
-          />
-          <label className="min-h-[44px] px-3 border border-[#D8D1C6] bg-white hover:border-[#1A1918] text-xs uppercase tracking-[0.12em] rounded-sm inline-flex items-center gap-1.5 cursor-pointer shrink-0">
-            <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
-            {uploading ? "..." : "Subir"}
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleUpload}
-              className="hidden"
-            />
-          </label>
-        </div>
+      <div className="lg:col-span-5">
+        <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-2">
+          Fotos del servicio ({images.length})
+        </label>
+        <MultiImageEditor
+          images={images}
+          onChange={setImages}
+          onError={onError}
+        />
       </div>
 
-      <div className="lg:col-span-8 space-y-4">
+      <div className="lg:col-span-7 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs uppercase tracking-[0.14em] text-[#5C5852] mb-1">
