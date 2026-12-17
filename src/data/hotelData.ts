@@ -525,6 +525,14 @@ export const SEED_GALLERY: GalleryPhoto[] = [
     aspect: "landscape",
     sortOrder: 6,
   },
+  {
+    id: "gal-suite",
+    url: HOTEL_IMAGES.rooms.suite1,
+    caption: "Suite de dos ambientes con estar",
+    category: "Habitaciones",
+    aspect: "landscape",
+    sortOrder: 7,
+  },
 ];
 
 export const SEED_HOTEL_DATA: HotelData = {
