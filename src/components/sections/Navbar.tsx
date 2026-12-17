@@ -64,6 +64,13 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
             <Link
               key={item.href}
               href={item.href}
+              onClick={(e) => {
+                if (window.location.pathname === "/") {
+                  e.preventDefault();
+                  const id = item.href.replace("/#", "");
+                  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
               className="text-xs uppercase tracking-[0.16em] text-white/85 hover:text-white transition-colors min-h-[44px] flex items-center"
             >
               {item.label}
@@ -121,7 +128,14 @@ export function Navbar({ settings, transparentOnTop = false }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    if (window.location.pathname === "/") {
+                      e.preventDefault();
+                      const id = item.href.replace("/#", "");
+                      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
                   className="py-3.5 text-sm uppercase tracking-[0.16em] text-white/90 hover:text-white min-h-[44px] flex items-center"
                 >
                   {item.label}

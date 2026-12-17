@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { buildWhatsAppUrl } from "@/lib/format";
 import type { HotelSettings } from "@/types/hotel";
@@ -19,9 +21,26 @@ function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+const FOOTER_LINKS = [
+  { id: "experiencia", label: "Experiencia" },
+  { id: "habitaciones", label: "Habitaciones" },
+  { id: "galeria", label: "Galería" },
+  { id: "ubicacion", label: "Ubicación" },
+];
+
 export function Footer({ settings }: FooterProps) {
   const year = new Date().getFullYear();
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber);
+
+  const handleSectionClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
+      e.preventDefault();
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <>
@@ -39,19 +58,20 @@ export function Footer({ settings }: FooterProps) {
             </div>
 
             <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.14em] text-white/80">
-              <Link href="/#experiencia" className="hover:text-white transition-colors">
-                Experiencia
-              </Link>
-              <Link href="/#habitaciones" className="hover:text-white transition-colors">
-                Habitaciones
-              </Link>
-              <Link href="/#galeria" className="hover:text-white transition-colors">
-                Galería
-              </Link>
-              <Link href="/#ubicacion" className="hover:text-white transition-colors">
-                Ubicación
-              </Link>
-              <Link href="/admin" className="hover:text-white transition-colors text-white/55">
+              {FOOTER_LINKS.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleSectionClick(e, item.id)}
+                  className="hover:text-white transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/admin"
+                className="hover:text-white transition-colors text-white/55"
+              >
                 Admin
               </Link>
             </nav>
