@@ -60,6 +60,8 @@ export const HOTEL_IMAGES = {
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
     balneario:
       "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=80",
+    peatonal:
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80",
     piscina:
       "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1400&q=80",
     espacios:
@@ -100,23 +102,41 @@ export const NECOCHEA_DISTANCES: NecocheaDistance[] = [
   },
 ];
 
+export const BENTO_CAROUSEL_SLIDES = [
+  {
+    id: "bento-slide-balneario",
+    tag: "Playa de Necochea",
+    title: "Servicios balnearios privado",
+    description:
+      "Acceso preferencial a nuestro balneario privado a 250 mts del hotel, con carpas, sombrillas y reposeras frente al mar.",
+    image: HOTEL_IMAGES.experience.balneario,
+  },
+  {
+    id: "bento-slide-peatonal",
+    tag: "Villa Díaz Vélez",
+    title: "A pasos de la peatonal y a 250mts de la playa",
+    description:
+      "Ubicación privilegiada en Calle 4 Bis N° 4123: salís caminando a la peatonal y estás a solo 250 metros de la costa.",
+    image: HOTEL_IMAGES.experience.peatonal,
+  },
+  {
+    id: "bento-slide-piscina",
+    tag: "Descanso exclusivo",
+    title: "Piscinas privada",
+    description:
+      "Piscina y solárium con reposeras para relajarse después de la playa en un entorno tranquilo y cuidado.",
+    image: HOTEL_IMAGES.experience.piscina,
+  },
+];
+
 export const BENTO_EXPERIENCE: BentoFeature[] = [
   {
     id: "bento-desayuno",
     tag: "Cada mañana",
     title: "Desayuno artesanal de estación",
     description:
-      "Panificados caseros, medialunas recién horneadas, frutas frescas, infusiones y café servido en nuestro salón luminoso de 07:30 a 10:30 hs.",
+      "Panificados caseros, medialunas recién horneadas, frutas frescas y café de especialidad.",
     image: HOTEL_IMAGES.experience.desayuno,
-    spanClass: "md:col-span-7 md:row-span-2 min-h-[280px] md:min-h-0",
-  },
-  {
-    id: "bento-ubicacion",
-    tag: "Villa Díaz Vélez",
-    title: "A pasos de la peatonal y a 250 mts del mar",
-    description:
-      "Salís directo a la peatonal Calle 83 y estás a solo 250 metros de la playa y del balneario.",
-    image: HOTEL_IMAGES.experience.costa,
     spanClass: "md:col-span-5 md:row-span-1 min-h-[220px] md:min-h-0",
   },
   {
@@ -205,7 +225,7 @@ export const SEED_SETTINGS: HotelSettings = {
   heroTitle: "Descanso cerca del mar, con calma y calidez.",
   heroSubtitle:
     "Habitaciones luminosas a pasos de la peatonal y a 250 mts del mar. Desayuno artesanal y atención directa en Necochea.",
-  address: "Calle 85 Nº 245, Villa Díaz Vélez",
+  address: "Calle 4 Bis N° 4123",
   city: "Necochea, Buenos Aires",
   country: "Argentina",
   phone: "+54 2262 42-3900",

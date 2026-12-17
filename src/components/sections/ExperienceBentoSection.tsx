@@ -1,10 +1,36 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { BENTO_EXPERIENCE } from "@/data/hotelData";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { BENTO_CAROUSEL_SLIDES, BENTO_EXPERIENCE } from "@/data/hotelData";
 
 export function ExperienceBentoSection() {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % BENTO_CAROUSEL_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const activeSlide = BENTO_CAROUSEL_SLIDES[slideIndex] ?? BENTO_CAROUSEL_SLIDES[0];
+
+  const handlePrev = () => {
+    setSlideIndex(
+      (prev) =>
+        (prev - 1 + BENTO_CAROUSEL_SLIDES.length) % BENTO_CAROUSEL_SLIDES.length
+    );
+  };
+
+  const handleNext = () => {
+    setSlideIndex((prev) => (prev + 1) % BENTO_CAROUSEL_SLIDES.length);
+  };
+
   return (
     <section id="experiencia" className="py-16 sm:py-24 bg-[#F6F3EC]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -24,27 +50,121 @@ export function ExperienceBentoSection() {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#5A656A] max-w-md leading-relaxed">
-            Pensado para disfrutar Necochea todo el año: mañanas tranquilas,
-            cercanía real al mar y atención directa.
+            Pensado para disfrutar Necochea todo el año: balneario privado,
+            piscina y ubicación privilegiada a pasos de la peatonal.
           </p>
         </motion.div>
 
-        {/* Flush Asymmetric Bento Grid (exact row heights on desktop) */}
+        {/* Flush Asymmetric Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[235px] gap-4 sm:gap-5">
+          {/* Featured Auto-Playing Carousel Card (md:col-span-7 md:row-span-2) */}
+          <motion.article
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            className="md:col-span-7 md:row-span-2 min-h-[340px] md:min-h-0 relative overflow-hidden rounded-2xl bg-[#0F2128] border border-[#E5DFD3] hover:border-[#C67A52]/60 transition-colors shadow-[0_8px_30px_rgba(15,33,40,0.06)]"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.id}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={activeSlide.image}
+                  alt={activeSlide.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/92 via-[#0F2128]/40 to-[#0F2128]/15" />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Top Controls & Progress */}
+            <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between gap-3">
+              <span className="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] uppercase tracking-[0.18em] text-white">
+                {activeSlide.tag}
+              </span>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Anterior"
+                  className="w-9 h-9 rounded-full bg-[#0F2128]/65 hover:bg-[#C67A52] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Siguiente"
+                  className="w-9 h-9 rounded-full bg-[#0F2128]/65 hover:bg-[#C67A52] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+                </button>
+              </div>
+            </div>
+
+            {/* Bottom Content & Slide Dots */}
+            <div className="relative z-10 h-[calc(100%-76px)] p-6 sm:p-7 pt-0 flex flex-col justify-end text-white">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <h3 className="font-serif text-2xl sm:text-4xl font-normal leading-tight">
+                    {activeSlide.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-white/85 max-w-lg leading-relaxed">
+                    {activeSlide.description}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="mt-5 flex items-center gap-2">
+                {BENTO_CAROUSEL_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={s.title}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === slideIndex
+                        ? "w-8 bg-[#C67A52]"
+                        : "w-2 bg-white/35 hover:bg-white/60"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </motion.article>
+
+          {/* Remaining 3 Static Bento Cards */}
           {BENTO_EXPERIENCE.map((item, idx) => (
             <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08 }}
+              transition={{ duration: 0.55, delay: (idx + 1) * 0.08 }}
               className={`${item.spanClass} group relative overflow-hidden rounded-2xl bg-white border border-[#E5DFD3] hover:border-[#C67A52]/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,33,40,0.04)]`}
             >
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes="(max-width: 768px) 100vw, 60vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2128]/90 via-[#0F2128]/40 to-transparent" />
