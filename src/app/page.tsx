@@ -1,8 +1,16 @@
 import { HomeClient } from "@/components/HomeClient";
 import { SEED_HOTEL_DATA } from "@/lib/seed-data";
+import { isNeonConfigured } from "@/lib/db";
+import { fetchHotelDataFromNeon } from "@/lib/db-queries";
 
-export default function HomePage() {
-  const { settings, rooms } = SEED_HOTEL_DATA;
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const initialData = isNeonConfigured()
+    ? await fetchHotelDataFromNeon().catch(() => SEED_HOTEL_DATA)
+    : SEED_HOTEL_DATA;
+
+  const { settings, rooms } = initialData;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hotel3reyes.vercel.app";
 
   const jsonLd = {
@@ -25,7 +33,6 @@ export default function HomePage() {
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Desayuno artesanal", value: true },
       { "@type": "LocationFeatureSpecification", name: "Wi-Fi fibra óptica", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Estacionamiento cubierto", value: true },
       { "@type": "LocationFeatureSpecification", name: "Recepción 24 horas", value: true },
     ],
     containsPlace: rooms.map((room) => ({
@@ -50,7 +57,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomeClient />
+      <HomeClient initialData={initialData} />
     </>
   );
 }

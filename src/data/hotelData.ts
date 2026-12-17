@@ -168,15 +168,6 @@ export const BENTO_EXPERIENCE: BentoFeature[] = [
     image: HOTEL_IMAGES.experience.recepcion,
     spanClass: "md:col-span-5 md:row-span-1 min-h-[220px] md:min-h-0",
   },
-  {
-    id: "bento-confort",
-    tag: "Conectividad & Cocheras",
-    title: "Estacionamiento privado y Wi-Fi de fibra óptica",
-    description:
-      "Cocheras cubiertas con reserva previa y conexión estable en todas las habitaciones para descansar o trabajar cerca del mar.",
-    image: HOTEL_IMAGES.experience.espacios,
-    spanClass: "md:col-span-12 md:row-span-1 min-h-[220px] md:min-h-0",
-  },
 ];
 
 export const AMENITIES_CAROUSEL: AmenitySlide[] = [
@@ -470,20 +461,6 @@ export const SEED_SERVICES: ServiceItem[] = [
     sortOrder: 1,
   },
   {
-    id: "srv-cochera",
-    title: "Cocheras cubiertas y Wi-Fi",
-    subtitle: "Comodidad y conectividad",
-    description:
-      "Estacionamiento privado en el hotel y fibra óptica de alta velocidad en habitaciones y espacios comunes.",
-    image: HOTEL_IMAGES.experience.espacios,
-    highlights: [
-      "Cochera cubierta con reserva previa",
-      "Wi-Fi simétrico en todo el edificio",
-      "Acceso directo a recepción",
-    ],
-    sortOrder: 2,
-  },
-  {
     id: "srv-recepcion",
     title: "Recepción las 24 horas",
     subtitle: "Atención cercana todo el año",
@@ -495,7 +472,7 @@ export const SEED_SERVICES: ServiceItem[] = [
       "Guardaequipaje sin costo",
       "Asesoramiento turístico local",
     ],
-    sortOrder: 3,
+    sortOrder: 2,
   },
 ];
 

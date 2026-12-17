@@ -70,26 +70,33 @@ export function ExperienceBentoSection({
     setSlideIndex((prev) => (prev + 1) % carouselFrames.length);
   };
 
-  const bentoCards = BENTO_EXPERIENCE.map((fallback, idx) => {
-    const matchByOrder = services?.[idx];
-    if (!matchByOrder) {
-      return { ...fallback, images: [fallback.image] };
-    }
-    const imgs =
-      matchByOrder.images && matchByOrder.images.length > 0
-        ? matchByOrder.images
-        : matchByOrder.image
-        ? [matchByOrder.image]
-        : [fallback.image];
-    return {
-      ...fallback,
-      tag: matchByOrder.subtitle || fallback.tag,
-      title: matchByOrder.title || fallback.title,
-      description: matchByOrder.description || fallback.description,
-      image: imgs[tick % imgs.length] ?? imgs[0],
-      images: imgs,
-    };
-  });
+  const bentoCards =
+    services && services.length > 0
+      ? services.map((srv, idx) => {
+          const imgs =
+            srv.images && srv.images.length > 0
+              ? srv.images
+              : srv.image
+              ? [srv.image]
+              : [];
+          const spanClass =
+            idx < 2
+              ? "md:col-span-5 md:row-span-1 min-h-[220px] md:min-h-0"
+              : "md:col-span-12 md:row-span-1 min-h-[220px] md:min-h-0";
+          return {
+            id: srv.id,
+            tag: srv.subtitle,
+            title: srv.title,
+            description: srv.description,
+            image: imgs[tick % imgs.length] ?? imgs[0] ?? "",
+            images: imgs,
+            spanClass,
+          };
+        })
+      : BENTO_EXPERIENCE.map((fallback) => ({
+          ...fallback,
+          images: [fallback.image],
+        }));
 
   return (
     <section id="experiencia" className="py-16 sm:py-24 bg-[#F6F4F0]">

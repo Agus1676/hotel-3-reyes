@@ -5,10 +5,10 @@ import { dataService, HOTEL_DATA_EVENT } from "@/lib/data-service";
 import { SEED_HOTEL_DATA } from "@/lib/seed-data";
 import type { HotelData } from "@/types/hotel";
 
-export function useHotelData() {
-  const [data, setData] = useState<HotelData>(SEED_HOTEL_DATA);
+export function useHotelData(initialData?: HotelData) {
+  const [data, setData] = useState<HotelData>(initialData ?? SEED_HOTEL_DATA);
   const [mode, setMode] = useState<"neon" | "local">("local");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialData);
 
   const refresh = useCallback(async () => {
     try {

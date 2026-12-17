@@ -9,10 +9,14 @@ import { LocationSection } from "@/components/sections/LocationSection";
 import { Navbar } from "@/components/sections/Navbar";
 import { RoomsSection } from "@/components/sections/RoomsSection";
 import { useHotelData } from "@/hooks/useHotelData";
-import type { BookingQuery } from "@/types/hotel";
+import type { BookingQuery, HotelData } from "@/types/hotel";
 
-export function HomeClient() {
-  const { data } = useHotelData();
+interface HomeClientProps {
+  initialData?: HotelData;
+}
+
+export function HomeClient({ initialData }: HomeClientProps) {
+  const { data } = useHotelData(initialData);
   const [bookingQuery, setBookingQuery] = useState<BookingQuery | null>(null);
 
   return (

@@ -9,12 +9,14 @@ import { Navbar } from "@/components/sections/Navbar";
 import { SEED_ROOMS } from "@/data/hotelData";
 import { useHotelData } from "@/hooks/useHotelData";
 import { buildWhatsAppUrl, formatCurrency, formatDateAR } from "@/lib/format";
+import type { HotelData } from "@/types/hotel";
 
 interface RoomDetailClientProps {
   slug: string;
   initialCheckIn?: string;
   initialCheckOut?: string;
   initialGuests?: number;
+  initialData?: HotelData;
 }
 
 export function RoomDetailClient({
@@ -22,8 +24,9 @@ export function RoomDetailClient({
   initialCheckIn = "",
   initialCheckOut = "",
   initialGuests = 2,
+  initialData,
 }: RoomDetailClientProps) {
-  const { data } = useHotelData();
+  const { data } = useHotelData(initialData);
   const [activeVariantIndex, setActiveVariantIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
